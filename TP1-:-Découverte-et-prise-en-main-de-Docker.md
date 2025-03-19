@@ -33,9 +33,20 @@ Afin de trouver toutes les informations sur le conteneur que nous venons de cré
 5. Dans la colonne **COMMAND** on retrouve la commande exécutée par le conteneur lorsqu'il est lancé.
 > Ici la commande est '**/hello**'.
 
-6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+6. Il est possible de voir les mêmes informations sur Docker Desktop. 
+<img width="1096" alt="image" src="https://github.com/user-attachments/assets/0aca3484-6867-483c-951b-0113d6ff2f7e" />
+
 
 ### 1.3. Les images 
+
+Après avoir fais la commande `docker image ls` on obtiens la liste de toutes les images qu'on a sur notre machine. 
+
+<img width="493" alt="image" src="https://github.com/user-attachments/assets/3d5ae4f0-1e77-4e17-a861-b266bb3502d2" />
+
+
+Quelles informations voyez-vous? Quel est le lien avec ce que vous avez observé auparavant?
+Comparez l’output de cette commande avec la vue correspondante de l’interface graphique.
+Essayez de trouver la commande qui vous permettra de supprimer cette image. C’est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l’espace sur le disque!
 
 1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
