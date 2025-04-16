@@ -1,5 +1,27 @@
 # Analyse de sécurité
 
+---
+
+**Noms des auteurs :**  BRAZIER Antoine, DREWNOWSKA Patrycja, FONTAINE Simon
+
+**Date de réalisation :** 16/4/2025
+
+---
+
+
+## 1. Introduction
+
+Dans le cadre du cours d’Administration Systèmes et Réseaux II, nous avons déployé plusieurs services sur nos VPS pour l’entreprise WoodyToys. Pour cette analyse de sécurité nous allons donc évaluer la sécurité de l’ensemble des services que nous avons mis en place.
+
+Lors de cette analyse nous allons nous pencher sur les éléments suivants :
+
+* Les hôtes Docker (VPS)
+* Le service DNS
+* Le service Web
+* Le service Mail
+
+Dans cette analyse nous allons donc identifier les menaces potentielles, évaluer les risques de ces menaces, et proposer des contre-mesures adaptées. 
+
 ## 2. Schéma réseau
 
 ![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/ec8e1224-6745-4a95-ba84-df5943c583f9)
