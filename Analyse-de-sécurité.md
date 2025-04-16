@@ -147,3 +147,34 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 - Perte du quorum entre managers
 - Problèmes de failover entre nœuds
 - Échec de déploiement des mises à jour
+
+
+
+## 5. Analyse des risques
+
+|   | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+|--------|--------|--------|--------|-------|--------|
+| 1 | Accès au VPS pas autorisé | Moyenne | Fort | Fort | Sécurisation de l'accès SSH |
+| 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Mises Fréquantes | 
+| 3 | Attaques DDoS | Moyenne | Moyen | Fort | Firewall, fail2ban |
+| 4 | Panne matérielle | Moyenne | Fort | Moyen | Backups réguliers |
+| 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | |
+| 6 | Fuite des données web | Forte | Moyen | Moyen | |
+| 7 | Injections SQL | Moyenne | Faible | Moyenne | |
+| 8 | Service web indisponible | Moyenne | Moyen | Moyen | |
+| 9 | Interception d'email | Moyenne | Faible | Faible | TLS | 
+| 10 | Usurpation d'identité par mail | Moyenne | Moyenne | Moyenne | SPF, DKIM et DMARC | 
+| 11 | Service mail indisponible | Moyenne | Faible | Faible | |
+
+
+
+## 6. Contre-mesures
+
+
+Sécurisation de l'accès SSH
+Mises Fréquantes
+Firewall, fail2ban
+Backups réguliers 
+
+TLS 
+SPF, DKIM et DMARC
