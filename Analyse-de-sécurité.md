@@ -1,0 +1,127 @@
+# Analyse de sécurité
+
+## 2. Schéma réseau
+
+![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/ec8e1224-6745-4a95-ba84-df5943c583f9)
+
+L'infrastructure de WoodyToys comprend trois VPS Debian fournis par OVH:
+
+- **VPS 1 (54.36.181.87)**: Serveur principal
+  * DNS Primaire (ns.m1-3.ephec-ti.be): ports 53/TCP et UDP
+  * Serveur Web NGINX: ports 80 et 443/TCP
+  * Services PHP et MariaDB
+  * Serveur Mail: ports 25, 143, 465, 587 et 993/TCP
+
+- **VPS 2 (54.36.182.168)**: DNS Secondaire
+  * Service DNS (ns2.m1-3.ephec-ti.be): ports 53/TCP et UDP
+
+- **VPS 3 (54.36.181.115)**: Serveur de secours
+  * Actuellement configuré comme nœud worker Swarm
+
+Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haute disponibilité.
+
+## 3. Identification des biens
+
+### 3.1 Biens physiques/matériels
+- Trois serveurs VPS OVH
+- Infrastructure réseau sous-jacente
+
+### 3.2 Biens logiques
+#### 3.2.1 Systèmes et services
+- Systèmes Debian
+- Services DNS (BIND9)
+- Serveur Web (NGINX et PHP)
+- Base de données (MariaDB)
+- Serveur Mail (Docker-mailserver)
+- Docker Engine et Swarm
+- Pare-feu (UFW) et sécurité (Fail2Ban)
+
+#### 3.2.2 Données
+- Zones DNS et clés DNSSEC
+- Contenu web et blog
+- Base de données produits
+- Emails utilisateurs
+- Certificats TLS/SSL
+- Clés de sécurité (DKIM, SSH)
+- Configurations et journaux
+- Sauvegardes
+
+### 3.3 Biens immatériels
+- Réputation de WoodyToys
+- Confiance des clients
+- Conformité réglementaire (RGPD)
+- Disponibilité des services
+
+## 4. Vulnérabilités et menaces
+
+### 4.1 VPS et Docker
+#### 4.1.1 Confidentialité
+- Accès SSH mal sécurisé (authentification par mot de passe)
+- Pare-feu mal configuré
+- Fuite de secrets Docker et variables d'environnement
+- Vulnérabilités du daemon Docker
+
+#### 4.1.2 Intégrité
+- Systèmes non mis à jour
+- Images Docker non fiables ou non vérifiées
+- Configurations système non protégées
+
+#### 4.1.3 Disponibilité
+- Ressources insuffisantes (CPU, RAM, disque)
+- Attaques DDoS
+- Défaillance matérielle OVH
+- Problèmes de réseau Docker
+
+### 4.2 Service DNS
+#### 4.2.1 Confidentialité
+- Transferts de zone non autorisés
+- Fuites d'informations dans les enregistrements
+
+#### 4.2.2 Intégrité
+- DNS cache poisoning
+- Compromission des clés DNSSEC
+- Modification non autorisée des zones DNS
+
+#### 4.2.3 Disponibilité
+- Attaques DoS sur le service DNS
+- Défaillance de synchronisation entre primaire et secondaire
+- Expiration des signatures DNSSEC
+
+### 4.3 Service Web
+#### 4.3.1 Confidentialité
+- Certificats TLS mal configurés
+- Fuites de données via les erreurs ou en-têtes
+- Accès non autorisé à la base de données
+
+#### 4.3.2 Intégrité
+- Injections SQL
+- Vulnérabilités XSS et CSRF
+- Problèmes de renouvellement des certificats
+
+#### 4.3.3 Disponibilité
+- Attaques DDoS
+- Épuisement des ressources
+- Problèmes de mise à l'échelle lors de pics de trafic
+
+### 4.4 Service Mail
+#### 4.4.1 Confidentialité
+- Interception d'emails non chiffrés
+- Accès non autorisé aux comptes
+- Fuites d'informations dans les en-têtes
+
+#### 4.4.2 Intégrité
+- Usurpation d'identité (email spoofing)
+- Configuration incorrecte SPF/DKIM/DMARC
+- Altération des messages en transit
+
+#### 4.4.3 Disponibilité
+- Blacklistage des IPs
+- Saturation par spam
+- Problèmes de persistance des données dans Docker
+
+### 4.5 Docker Swarm
+#### 4.5.1 Risques principaux
+- Exposition des tokens d'authentification
+- Perte du quorum entre managers
+- Problèmes de failover entre nœuds
+- Échec de déploiement des mises à jour
