@@ -160,8 +160,8 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 | 4 | Panne matérielle | Moyenne | Fort | Moyen | Backups réguliers |
 | 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | Utilisation de serveurs DNS secondaire |
 | 6 | Fuite des données web | Forte | Moyen | Moyen | Chiffrement (SSL/TLS) |
-| 7 | Injections SQL | Moyenne | Faible | Moyenne | |
-| 8 | Service web indisponible | Moyenne | Moyen | Moyen | |
+| 7 | Injections SQL | Moyenne | Faible | Moyenne | Sécurisation des entrées |
+| 8 | Service web indisponible | Moyenne | Moyen | Moyen | Monitoring |
 | 9 | Interception d'email | Moyenne | Faible | Faible | TLS | 
 | 10 | Usurpation d'identité par mail | Moyenne | Moyenne | Moyenne | SPF, DKIM et DMARC | 
 | 11 | Service mail indisponible | Moyenne | Faible | Faible | |
@@ -222,5 +222,18 @@ Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la ré
 
 * Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui.
 * On utilise HTTPS 
+
+
+### 7. Sécurisation des entrées
+
+
+
+### 8. Monitoring
+
+
+* Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
+
+
+### 9. TLS
 
 
