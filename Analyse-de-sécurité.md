@@ -164,7 +164,7 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 | 8 | Service web indisponible | Moyenne | Moyen | Moyen | Monitoring |
 | 9 | Interception d'email | Moyenne | Faible | Faible | TLS | 
 | 10 | Usurpation d'identité par mail | Moyenne | Moyenne | Moyenne | SPF, DKIM et DMARC | 
-| 11 | Service mail indisponible | Moyenne | Faible | Faible | |
+| 11 | Service mail indisponible | Moyenne | Faible | Faible | Monitoring mail|
 
 
 
@@ -228,12 +228,21 @@ Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la ré
 
 
 
-### 8. Monitoring
+### 8. Monitoring web et Monitoring mail
 
 
-* Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
+* Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web et mail il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
 
 
 ### 9. TLS
 
+L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement de sécuriser les échanges d’e-mails. Les données sont chiffées pendant le transport et donc même si quelqu'un intercepte mon message, il lui sera impossible de le lire ou de le modifier.
 
+
+### 10. SPF, DKIM et DMARC
+
+* SPF : Sender Policy Framework. Il permet de spécifier quels serveurs sont autorisés à envoyer des e-mails pour notre nom de domaine.
+
+* DKIM : DomainKeys Identified Mail. Fait en sorte que chaque e-mail envoyé est signé avec une signature spéciale et sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
+
+* DMARC : Domain-based Message Authentication, Reporting & Conformance : Permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
