@@ -220,3 +220,7 @@ Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la ré
 
 ### 6. Chiffrement (SSL/TLS)
 
+* Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui.
+* On utilise HTTPS 
+
+
