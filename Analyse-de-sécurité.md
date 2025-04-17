@@ -155,7 +155,7 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 |   | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |--------|--------|--------|--------|-------|--------|
 | 1 | Accès au VPS pas autorisé | Moyenne | Fort | Fort | Sécurisation de l'accès SSH |
-| 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Mises Fréquantes | 
+| 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Sécurisation du système | 
 | 3 | Attaques DDoS | Moyenne | Moyen | Fort | Firewall, fail2ban |
 | 4 | Panne matérielle | Moyenne | Fort | Moyen | Backups réguliers |
 | 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | |
@@ -169,6 +169,32 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 
 
 ## 6. Contre-mesures
+
+
+Pour chaque menaces qu'on a identifié dans le tableau ci-desssus, on va proposer des contres-mesures : 
+
+### 1. Sécurisation de l'accès SSH
+
+Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il faut sécuriser l'accès SSH. Pour faire cela nous avons déjà implémenté : 
+* L'authentification par clé SSH au lieu d'utiliser un mot de passe
+* Le changement du port SSH qui est utilisé par défaut
+* La désactivation de la connexion SSH en root 
+
+
+Pour les contres-mesures pas encore implémentée dans notre réseau, il y a:
+* L'utilisation d'un bastion host pour l'accès aux serveurs
+
+
+### 2. Sécurisation du système
+
+Pour pouvoir contrer les menaces liées l'exploitation des failles de sécurités il nous avons déjà implémenté : 
+* Nous avons configurer un pare-feu UFW
+* Des mises à jour automatiques du système
+* Nous utilisons Fail2Ban pour contrer les attaques par force brute
+
+
+
+
 
 
 Sécurisation de l'accès SSH
