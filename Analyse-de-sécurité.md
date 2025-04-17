@@ -158,8 +158,8 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 | 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Sécurisation du système | 
 | 3 | Attaques DDoS | Moyenne | Moyen | Fort | Firewall, fail2ban |
 | 4 | Panne matérielle | Moyenne | Fort | Moyen | Backups réguliers |
-| 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | |
-| 6 | Fuite des données web | Forte | Moyen | Moyen | |
+| 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | Utilisation de serveurs DNS secondaire |
+| 6 | Fuite des données web | Forte | Moyen | Moyen | Chiffrement (SSL/TLS) |
 | 7 | Injections SQL | Moyenne | Faible | Moyenne | |
 | 8 | Service web indisponible | Moyenne | Moyen | Moyen | |
 | 9 | Interception d'email | Moyenne | Faible | Faible | TLS | 
@@ -193,14 +193,30 @@ Pour pouvoir contrer les menaces liées l'exploitation des failles de sécurité
 * Nous utilisons Fail2Ban pour contrer les attaques par force brute
 
 
+Pour les contres-mesures pas encore implémentée, nous pourrions : 
+* Régulièrement analyser nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer des tentatives d'intrusion et des erreurs.
 
 
+### 3. Firewall, fail2ban
+
+Afin d'éviter les attaques DDoS, nous avons configurer un firewall et nous utilisons Fail2Ban.
 
 
-Sécurisation de l'accès SSH
-Mises Fréquantes
-Firewall, fail2ban
-Backups réguliers 
+### 4. Backups réguliers
 
-TLS 
-SPF, DKIM et DMARC
+Les contres-mesures pour les pannes matérielles que nous avons implémentés sont les suivantes : 
+* Une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel
+
+
+Les autres contres-mesures qu'on pourrais encore implémenté sont : 
+* Répliquer les services implémenter sur tous les VPS ainsi si le VPS principal tombe en panne, les autres VPS vont pouvoir prendre le relai et les services pourront continuer de tourner
+* Sauvegarder les fichiers de configuration Docker afin de pouvoir facilement et rapidement pouvoir recréer tous notre réseau
+
+
+### 5. Utilisation de serveurs DNS secondaire 
+
+Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la résolution des noms même DNS primaire ne fonctionne plus
+
+
+### 6. Chiffrement (SSL/TLS)
+
