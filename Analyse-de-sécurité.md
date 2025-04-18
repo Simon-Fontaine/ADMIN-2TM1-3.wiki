@@ -255,7 +255,7 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 #### 7.1.1 Surveillance des infrastructures
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+Pour l'ensemble de nos VPS et du service DNS :
 
 Mise en place d'un outil de monitoring/supervision (comme LogicMonitor)
 - Objectifs :
