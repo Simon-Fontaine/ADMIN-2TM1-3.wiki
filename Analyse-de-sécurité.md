@@ -246,3 +246,114 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 * DKIM : DomainKeys Identified Mail. Fait en sorte que chaque e-mail envoyé est signé avec une signature spéciale et sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
 
 * DMARC : Domain-based Message Authentication, Reporting & Conformance : Permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
+
+## 7. Gestion des risques résiduels
+
+Malgré les contre-mesures mises en place, certains risques persistent. Nous détaillons ici les procédures de détection, réaction et récupération face à ces risques résiduels.
+
+### 7.1 Procédures de détection
+
+#### 7.1.1 Surveillance des infrastructures
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+Mise en place d'un outil de monitoring/supervision (comme LogicMonitor)
+- Objectifs :
+  * Garantir la disponibilité des services
+  * Détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau)
+
+Suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron)
+- Objectifs :
+  * Assurer la traçabilité des actions
+  * Déterminer les causes de problèmes éventuels
+
+#### 7.1.2 Détection d'intrusion
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Analyse comportementale pour détecter les activités suspectes (utilisation des logs)
+- Vérification d'intégrité des fichiers critiques via un système de hachage
+
+### 7.2 Procédures de réaction
+
+#### 7.2.1 Plan d'intervention en cas d'incident (IRP)
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Formation et sensibilisation obligatoire tous les 6 mois
+- Procédure documentée détaillant les étapes à suivre
+- Liste des personnes à contacter selon la gravité du problème
+
+#### 7.2.2 Analyse et remédiation
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Analyse pour déterminer la cause et l'étendue de l'incident
+- Documentation détaillée de l'incident pour amélioration future
+
+### 7.3 Procédures de récupération
+
+#### 7.3.1 Restauration des données
+
+Pour les VPS :
+
+- RPO (Recovery Point Objective) : 12 heures maximum
+- Procédures documentées de restauration des sauvegardes de la base de données
+- Vérification de l'intégrité des données restaurées
+
+#### 7.3.2 Réactivation des services
+
+Pour les services (DNS, Web, Mail) :
+
+- RTO (Recovery Time Objective) :
+  * Service DNS : 2 heures maximum (facilité par le DNS secondaire déjà en place)
+  * Service Web : 2 heures maximum
+  * Service Mail : 2 heures maximum
+- Procédures de redémarrage progressif des services
+- Validation des fonctionnalités avant remise en production
+
+#### 7.3.3 Communication de crise
+
+- Plan de communication interne et externe
+- Procédures documentées décrivant les étapes à suivre en cas d'incident
+
+## 8. Amélioration continue
+
+Pour maintenir un niveau de sécurité adéquat dans le temps, un processus d'amélioration continue est nécessaire.
+
+### 8.1 Veille technologique
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Suivi des vulnérabilités et correctifs pour tous les logiciels utilisés
+- Surveillance des nouvelles menaces émergentes
+- Documentation sur les anciennes et nouvelles technologies
+- Objectif : 
+  * Maintenir nos systèmes à jour
+
+### 8.2 Tests et audits réguliers
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Audits de configuration semestriels
+- Tests de restauration automatisés des sauvegardes (trimestriels)
+- Exercices de simulation d'incident
+- Objectifs :
+  * Suivre l'évolution de la sécurité des systèmes
+  * Être préparé en cas de panne
+
+### 8.3 Révision de la politique de sécurité
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Faire un point sur les exigences de sécurité tous les 6 mois
+- Réévaluation des risques à chaque changement majeur d'infrastructure
+- Adaptation des contre-mesures en fonction de l'évolution des menaces
+
+### 8.4 Documentation et formation
+
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
+
+- Mise à jour régulière des procédures
+- Formation continue des administrateurs systèmes
+- Sensibilisation des utilisateurs aux bonnes pratiques de sécurité
