@@ -257,22 +257,22 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 Pour l'ensemble de nos VPS et du service DNS :
 
-Mise en place d'un outil de monitoring/supervision (comme LogicMonitor)
+Mise en place d'un outil de monitoring/supervision (comme LogicMonitor).
 - Objectifs :
-  * Garantir la disponibilité des services
-  * Détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau)
+  * Garantir la disponibilité des services.
+  * Détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau).
 
-Suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron)
+Suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron).
 - Objectifs :
-  * Assurer la traçabilité des actions
-  * Déterminer les causes de problèmes éventuels
+  * Assurer la traçabilité des actions.
+  * Déterminer les causes de problèmes éventuels.
 
 #### 7.1.2 Détection d'intrusion
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Analyse comportementale pour détecter les activités suspectes (utilisation des logs)
-- Vérification d'intégrité des fichiers critiques via un système de hachage
+- Analyse comportementale pour détecter les activités suspectes (utilisation des logs).
+- Vérification d'intégrité des fichiers critiques via un système de hachage.
 
 ### 7.2 Procédures de réaction
 
@@ -280,16 +280,16 @@ Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Formation et sensibilisation obligatoire tous les 6 mois
-- Procédure documentée détaillant les étapes à suivre
-- Liste des personnes à contacter selon la gravité du problème
+- Formation et sensibilisation obligatoire tous les 6 mois.
+- Procédure documentée détaillant les étapes à suivre.
+- Liste des personnes à contacter selon la gravité du problème.
 
 #### 7.2.2 Analyse et remédiation
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Analyse pour déterminer la cause et l'étendue de l'incident
-- Documentation détaillée de l'incident pour amélioration future
+- Analyse pour déterminer la cause et l'étendue de l'incident.
+- Documentation détaillée de l'incident pour amélioration future.
 
 ### 7.3 Procédures de récupération
 
@@ -297,25 +297,25 @@ Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
 Pour les VPS :
 
-- RPO (Recovery Point Objective) : 12 heures maximum
-- Procédures documentées de restauration des sauvegardes de la base de données
-- Vérification de l'intégrité des données restaurées
+- RPO (Recovery Point Objective) : 12 heures maximum.
+- Procédures documentées de restauration des sauvegardes de la base de données.
+- Vérification de l'intégrité des données restaurées.
 
 #### 7.3.2 Réactivation des services
 
 Pour les services (DNS, Web, Mail) :
 
 - RTO (Recovery Time Objective) :
-  * Service DNS : 2 heures maximum (facilité par le DNS secondaire déjà en place)
-  * Service Web : 2 heures maximum
-  * Service Mail : 2 heures maximum
-- Procédures de redémarrage progressif des services
-- Validation des fonctionnalités avant remise en production
+  * Service DNS : 2 heures maximum (facilité par le DNS secondaire déjà en place).
+  * Service Web : 2 heures maximum.
+  * Service Mail : 2 heures maximum.
+- Procédures de redémarrage progressif des services.
+- Validation des fonctionnalités avant remise en production.
 
 #### 7.3.3 Communication de crise
 
-- Plan de communication interne et externe
-- Procédures documentées décrivant les étapes à suivre en cas d'incident
+- Plan de communication interne et externe.
+- Procédures documentées décrivant les étapes à suivre en cas d'incident.
 
 ## 8. Amélioration continue
 
@@ -325,35 +325,44 @@ Pour maintenir un niveau de sécurité adéquat dans le temps, un processus d'am
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Suivi des vulnérabilités et correctifs pour tous les logiciels utilisés
-- Surveillance des nouvelles menaces émergentes
-- Documentation sur les anciennes et nouvelles technologies
+- Suivi des vulnérabilités et correctifs pour tous les logiciels utilisés.
+- Surveillance des nouvelles menaces émergentes.
+- Documentation sur les anciennes et nouvelles technologies.
 - Objectif : 
-  * Maintenir nos systèmes à jour
+  * Maintenir nos systèmes à jour.
 
 ### 8.2 Tests et audits réguliers
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Audits de configuration semestriels
-- Tests de restauration automatisés des sauvegardes (trimestriels)
-- Exercices de simulation d'incident
+- Audits de configuration semestriels.
+- Tests de restauration automatisés des sauvegardes (trimestriels).
+- Exercices de simulation d'incident.
 - Objectifs :
-  * Suivre l'évolution de la sécurité des systèmes
-  * Être préparé en cas de panne
+  * Suivre l'évolution de la sécurité des systèmes.
+  * Être préparé en cas de panne.
 
 ### 8.3 Révision de la politique de sécurité
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Faire un point sur les exigences de sécurité tous les 6 mois
-- Réévaluation des risques à chaque changement majeur d'infrastructure
-- Adaptation des contre-mesures en fonction de l'évolution des menaces
+- Faire un point sur les exigences de sécurité tous les 6 mois.
+- Réévaluation des risques à chaque changement majeur d'infrastructure.
+- Adaptation des contre-mesures en fonction de l'évolution des menaces.
 
 ### 8.4 Documentation et formation
 
 Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
 
-- Mise à jour régulière des procédures
-- Formation continue des administrateurs systèmes
-- Sensibilisation des utilisateurs aux bonnes pratiques de sécurité
+- Mise à jour régulière des procédures.
+- Formation continue des administrateurs systèmes.
+- Sensibilisation des utilisateurs aux bonnes pratiques de sécurité.
+
+## 9. Conclusion
+
+Cette analyse a permis d'identifier les principales vulnérabilités et menaces pesant sur l'infrastructure WoodyToys, avec ses trois VPS hébergeant les services DNS, Web et Mail en cluster Docker Swarm. Nous avons mis en place plusieurs contre-mesures essentielles selon des priorités de risque, notamment la sécurisation SSH, les pare-feu UFW, Fail2Ban, un DNS secondaire et le chiffrement TLS.
+
+Pour palier aux risques résiduels mise en place de procédures de détection, réaction et récupération face aux risques résiduels, avec des objectifs définis de RPO/RTO.
+Pour les axes d'amélioration en continue en faisant de la veille technologique et audits réguliers.
+
+La sécurité étant un processus dynamique, notre approche proactive permettra d'adapter nos défenses à l'évolution des menaces pour garantir la résilience de l'infrastructure WoodyToys.
