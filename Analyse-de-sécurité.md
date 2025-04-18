@@ -157,7 +157,7 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 | 1 | Accès au VPS pas autorisé | Moyenne | Fort | Fort | Sécurisation de l'accès SSH |
 | 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Sécurisation du système | 
 | 3 | Attaques DDoS | Moyenne | Moyen | Fort | Firewall, fail2ban |
-| 4 | Panne matérielle | Moyenne | Fort | Moyen | Backups réguliers |
+| 4 | Panne matérielle | Faible | Fort | Moyen | Backups réguliers |
 | 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | Utilisation de serveurs DNS secondaire |
 | 6 | Fuite des données web | Forte | Moyen | Moyen | Chiffrement (SSL/TLS) |
 | 7 | Injections SQL | Moyenne | Faible | Moyenne | Sécurisation des entrées |
@@ -171,7 +171,7 @@ Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haut
 ## 6. Contre-mesures
 
 
-Pour chaque menaces qu'on a identifié dans le tableau ci-desssus, on va proposer des contres-mesures : 
+Pour chaque menaces qu'on a identifiée dans le tableau ci-desssus, on va proposer des contre-mesures : 
 
 ### 1. Sécurisation de l'accès SSH
 
@@ -181,20 +181,20 @@ Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il 
 * La désactivation de la connexion SSH en root 
 
 
-Pour les contres-mesures pas encore implémentée dans notre réseau, il y a:
-* L'utilisation d'un bastion host pour l'accès aux serveurs
+Pour les contre-mesures pas encore implémentées dans notre réseau, il y a:
+* L'utilisation d'un bastion host pour accéder aux serveurs
 
 
 ### 2. Sécurisation du système
 
-Pour pouvoir contrer les menaces liées l'exploitation des failles de sécurités il nous avons déjà implémenté : 
+Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurités, nous avons déjà implémenté : 
 * Nous avons configurer un pare-feu UFW
 * Des mises à jour automatiques du système
-* Nous utilisons Fail2Ban pour contrer les attaques par force brute
+* Nous utilisons Fail2Ban pour contrer les attaques par brute force
 
 
-Pour les contres-mesures pas encore implémentée, nous pourrions : 
-* Régulièrement analyser nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer des tentatives d'intrusion et des erreurs.
+Pour les contre-mesures pas encore implémentées, nous pourrions : 
+* Régulièrement analyser nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer les tentatives d'intrusion et les erreurs.
 
 
 ### 3. Firewall, fail2ban
@@ -204,11 +204,11 @@ Afin d'éviter les attaques DDoS, nous avons configurer un firewall et nous util
 
 ### 4. Backups réguliers
 
-Les contres-mesures pour les pannes matérielles que nous avons implémentés sont les suivantes : 
+Les contre-mesures pour les pannes matérielles que nous avons implémentées sont les suivantes : 
 * Une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel
 
 
-Les autres contres-mesures qu'on pourrais encore implémenté sont : 
+Les autres contre-mesures qu'on pourrais encore implémenté sont : 
 * Répliquer les services implémenter sur tous les VPS ainsi si le VPS principal tombe en panne, les autres VPS vont pouvoir prendre le relai et les services pourront continuer de tourner
 * Sauvegarder les fichiers de configuration Docker afin de pouvoir facilement et rapidement pouvoir recréer tous notre réseau
 
@@ -227,6 +227,11 @@ Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la ré
 ### 7. Sécurisation des entrées
 
 
+Voici les contre-mesures pour se protéger des attaques d’injection SQL : 
+* On peu mettre en place un systèmes qui permet de détecter et d’identifier les tentatives d’injection et de les bloquer
+* Il est également possible de limiter les droits d’accès de l'utilisateur qui intéragi avec la base de données
+
+
 
 ### 8. Monitoring web et Monitoring mail
 
@@ -243,7 +248,7 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 * SPF : Sender Policy Framework. Il permet de spécifier quels serveurs sont autorisés à envoyer des e-mails pour notre nom de domaine.
 
-* DKIM : DomainKeys Identified Mail. Fait en sorte que chaque e-mail envoyé est signé avec une signature spéciale et sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
+* DKIM : DomainKeys Identified Mail. Fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
 
 * DMARC : Domain-based Message Authentication, Reporting & Conformance : Permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
 
