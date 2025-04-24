@@ -58,6 +58,10 @@ Afin de reproduire ce bug il sufit de supprimer le conteneur DNS avec la command
 
 # 3. Explication du problème 
 
+Le conteneur DNS n'avait pas à être démarré.
+
+Le problème était dû à l'association entre le conteneur et le port 53. Car le port 53 était déjà utilisé par le "Systemd-resolved", c'est pour cette raison que le conteneur DNS ne pouvait pas démarrer.
+
 # 4. Correction du bug
 
 # 5. Validation
