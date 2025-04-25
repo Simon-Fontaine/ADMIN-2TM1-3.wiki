@@ -34,16 +34,6 @@ Mais lorsque nous avons essayé de créer le conteneur DNS, le conteneur ne dém
 
 Cette erreur nous dis que le port 53 est déjà utilisé.
 
-## Début d'analyse du problème
-
-Afin de vérifier d'où exactement provient notre erreur, on va tout d'abord vérifier les ports de notre VPS avec la commande `sudo netstat -tulnp | grep :53`. 
-
-On peu voir que le port 53 est déjà utilisé par le processus systemd-resolved : 
-
-![Image](https://github.com/user-attachments/assets/a3c99265-d452-4e0d-bda5-a4db4e1a8255)
-
-
-Systemd-resolved est déjà en train d’écouter sur le port 53, ce qui explique pourquoi le conteneur DNS ne veux pas démarer sur le port 53.
 
 
 ## Description du système
