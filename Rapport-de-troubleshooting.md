@@ -96,5 +96,15 @@ On peu ensuite vérifier si le port 53 est disponible en exécutant la commande 
 
 
 
-
 # 5. Validation
+
+
+Comme on l'a vu dans l'étape précédente, le service **systemd-resolved** a bien été désactivé et le port 53 est libre. On peut donc maintenant essayer à nouveau de lancer le conteneur DNS sur le port 53 :
+
+
+![image](https://github.com/user-attachments/assets/5bf5251e-0623-4ea0-bc6b-298d30080b19)
+
+On peut ensuite vérifier que le conteneur a bien été lancé sur le port 53 avec la commande `docker ps`. En regardant le résultat, on peut voir que le conteneur a bien été créé sur le port 53 :
+
+
+![image2](https://github.com/user-attachments/assets/df37fe5f-2b50-4e60-b4ea-4b88cf6e197c)
