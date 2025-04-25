@@ -83,7 +83,7 @@ Ensuite il faut désactiver le service **systemd-resolved** pour qu'il ne redém
 
 ![Capture d'écran 2025-04-25 082758](https://github.com/user-attachments/assets/93a1b98d-d3db-45dd-a71a-84245ec7c719)
 
-Pour vérifier que le** service systemd-resolved **a bien été désactivé on peu faire la commande ´sudo systemctl stop systemd-resolved´ et voici le résultat : 
+Pour vérifier que le **service systemd-resolved** a bien été désactivé on peu faire la commande ´sudo systemctl stop systemd-resolved´ et voici le résultat : 
 
 ![Capture d'écran 2025-04-25 083700](https://github.com/user-attachments/assets/7c5c2640-d732-444f-9d11-a7240f5e030c)
 
