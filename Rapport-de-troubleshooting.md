@@ -126,7 +126,7 @@ sudo systemctl status systemd-resolved
 
 Le conteneur DNS n'avait pas à être démarré.
 
-Le problème était dû à l'association entre le conteneur et le port 53. Car le port 53 était déjà utilisé par le service nommé "Systemd-resolved", c'est pour cette raison que le conteneur DNS ne pouvait pas démarrer.
+Le problème était dû à l'association entre le conteneur et le port 53. Car le port 53 était déjà utilisé par le service nommé `systemd-resolved`, c'est pour cette raison que le conteneur DNS ne pouvait pas démarrer.
 
 # 4. Correction du bug
 
