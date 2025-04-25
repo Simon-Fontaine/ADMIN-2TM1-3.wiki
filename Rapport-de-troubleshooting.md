@@ -1,3 +1,12 @@
+---
+
+**Noms des auteurs :**  BRAZIER Antoine, DREWNOWSKA Patrycja, FONTAINE Simon
+
+**Date de réalisation :** 24/4/2025
+
+---
+
+
 
 # 1. Bug report
 
@@ -63,5 +72,29 @@ Le conteneur DNS n'avait pas à être démarré.
 Le problème était dû à l'association entre le conteneur et le port 53. Car le port 53 était déjà utilisé par le service nommé "Systemd-resolved", c'est pour cette raison que le conteneur DNS ne pouvait pas démarrer.
 
 # 4. Correction du bug
+
+
+La solution pour corriger ce bug est donc de désactiver le service **systemd-resolved** qui utilise le port 53. Pour faire cela, on va d'abord arrêter ce service avec cette commande : 
+
+![Capture d'écran 2025-04-25 082744](https://github.com/user-attachments/assets/be8546e6-796d-440c-a8ee-7320d6c87928)
+
+
+Ensuite il faut désactiver le service **systemd-resolved** pour qu'il ne redémarre plus automatiquement : 
+
+![Capture d'écran 2025-04-25 082758](https://github.com/user-attachments/assets/93a1b98d-d3db-45dd-a71a-84245ec7c719)
+
+Pour vérifier que le** service systemd-resolved **a bien été désactivé on peu faire la commande ´sudo systemctl stop systemd-resolved´ et voici le résultat : 
+
+![Capture d'écran 2025-04-25 083700](https://github.com/user-attachments/assets/7c5c2640-d732-444f-9d11-a7240f5e030c)
+
+Et on peu voir que le service a bien été désactivé.
+
+On peu ensuite vérifier si le port 53 est disponible en exécutant la commande ´sudo netstat -tulnp | grep :53´, et vu que rien n'est retourné, cela veut dire que le port 53 est disponible et peut être utilisé pour notre DNS. 
+
+![Capture d'écran 2025-04-25 084124](https://github.com/user-attachments/assets/f2d7eaba-efd8-43b6-a176-88955f9a5d52)
+
+
+
+
 
 # 5. Validation
