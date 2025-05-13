@@ -183,56 +183,46 @@ Pour les contre-mesures pas encore implémentées dans notre réseau nous avons 
 
 ### 2. Sécurisation du système
 
-Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurités, nous avons déjà implémenté : 
-* Nous avons configurer un pare-feu UFW
-* Des mises à jour automatiques du système
-* Nous utilisons Fail2Ban pour contrer les attaques par brute force
+Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurités, nous avons déjà configué un pare-feu UFW, paramètre les systèmes afin de faire les mises à jour automatiques et l'utilisation Fail2Ban pour contrer les attaques par brute force. 
 
 
-Pour les contre-mesures pas encore implémentées, nous pourrions : 
-* Régulièrement analyser nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer les tentatives d'intrusion et les erreurs.
+Pour les contre-mesures pas encore implémentées, nous avons pensés à effectuer régulièrement des analyses nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer les tentatives d'intrusion et les erreurs.
 
 
-### 3. Firewall, fail2ban
+### 3. Firewall, fail2ban 
 
 Afin d'éviter les attaques DDoS, nous avons configurer un firewall et nous utilisons Fail2Ban.
 
 
 ### 4. Backups réguliers
 
-Les contre-mesures pour les pannes matérielles que nous avons implémentées sont les suivantes : 
-* Une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel
+Les contre-mesures pour les pannes matérielles que nous avons implémentées est d'effectuer une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel.
 
 
-Les autres contre-mesures qu'on pourrais encore implémenté sont : 
-* Répliquer les services implémenter sur tous les VPS ainsi si le VPS principal tombe en panne, les autres VPS vont pouvoir prendre le relai et les services pourront continuer de tourner
-* Sauvegarder les fichiers de configuration Docker afin de pouvoir facilement et rapidement pouvoir recréer tous notre réseau
+Les autres contre-mesures qu'on pourrait encore implémenter sont de répliquer les services implémentés sur tous les VPS. Ainsi, si le VPS principal tombe en panne, les autres VPS vont pouvoir prendre le relais et les services pourront continuer de tourner, et de sauvegarder les fichiers de configuration Docker afin de pouvoir facilement et rapidement recréer tout notre réseau.
 
 
 ### 5. Utilisation de serveurs DNS secondaire 
 
-Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la résolution des noms même DNS primaire ne fonctionne plus
+Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la résolution des noms même DNS primaire ne fonctionne plus.
 
 
 ### 6. Chiffrement (SSL/TLS)
 
-* Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui.
-* On utilise HTTPS 
+Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui. De plus nous utilisons le protocole HTTPS afin de proteger les échanges de données entre le navigateur web et le serveur web. 
 
 
 ### 7. Sécurisation des entrées
 
 
-Voici les contre-mesures pour se protéger des attaques d’injection SQL : 
-* On peu mettre en place un systèmes qui permet de détecter et d’identifier les tentatives d’injection et de les bloquer
-* Il est également possible de limiter les droits d’accès de l'utilisateur qui intéragi avec la base de données
+Voici les contre-mesures pour se protéger des attaques d’injection SQL tels que la mise en place d'un filtre dans le but de permettre la détection et l'identification des tentatives d’injection SQL mais également de les bloquer. De plus nous avons la possibilité de limiter les droits d’accès de l'utilisateur qui intéragi avec la base de données.
 
 
 
 ### 8. Monitoring web et Monitoring mail
 
 
-* Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web et mail il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
+Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web et mail il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
 
 
 ### 9. TLS
@@ -242,11 +232,11 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 ### 10. SPF, DKIM et DMARC
 
-* SPF : Sender Policy Framework. Il permet de spécifier quels serveurs sont autorisés à envoyer des e-mails pour notre nom de domaine.
+* SPF (Sender Policy Framework) permet de spécifier quels serveurs sont autorisés à envoyer des e-mails pour notre nom de domaine.
 
-* DKIM : DomainKeys Identified Mail. Fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
+* DKIM (DomainKeys Identified Mail) fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
 
-* DMARC : Domain-based Message Authentication, Reporting & Conformance : Permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
+* DMARC (Domain-based Message Authentication, Reporting & Conformance) permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
 
 ## 7. Gestion des risques résiduels
 
