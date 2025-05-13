@@ -248,32 +248,21 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 Pour l'ensemble de nos VPS et du service DNS :
 
-Mise en place d'un outil de monitoring/supervision (comme LogicMonitor).
-- Objectifs :
-  * Garantir la disponibilité des services.
-  * Détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau).
+Mise en place d'un outil de monitoring/supervision (comme LogicMonitor). 
+Ces objectifs sont de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau).
 
 Suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron).
-- Objectifs :
-  * Assurer la traçabilité des actions.
-  * Déterminer les causes de problèmes éventuels.
+Ces objectifs sont d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
 
 #### 7.1.2 Détection d'intrusion
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Analyse comportementale pour détecter les activités suspectes (utilisation des logs).
-- Vérification d'intégrité des fichiers critiques via un système de hachage.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via un système de hachage.
 
 ### 7.2 Procédures de réaction
 
 #### 7.2.1 Plan d'intervention en cas d'incident (IRP)
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Formation et sensibilisation obligatoire tous les 6 mois.
-- Procédure documentée détaillant les étapes à suivre.
-- Liste des personnes à contacter selon la gravité du problème.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des procédure documentée détaillant les étapes à suivre, effectuer une liste des personnes à contacter selon la gravité du problème, et mettre en palce des formations et des sensibilisations obligatoires tous les 6 mois.
 
 #### 7.2.2 Analyse et remédiation
 
