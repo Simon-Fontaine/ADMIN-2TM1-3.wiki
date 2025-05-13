@@ -175,14 +175,10 @@ Pour chaque menaces qu'on a identifiée dans le tableau ci-desssus, on va propos
 
 ### 1. Sécurisation de l'accès SSH
 
-Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il faut sécuriser l'accès SSH. Pour faire cela nous avons déjà implémenté : 
-* L'authentification par clé SSH au lieu d'utiliser un mot de passe
-* Le changement du port SSH qui est utilisé par défaut
-* La désactivation de la connexion SSH en root 
+Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il faut sécuriser l'accès SSH. Pour faire cela nous avons déjà implémenté tels que l'authentification par clé SSH au lieu d'utiliser un mot de passe, de plus le changement du port SSH qui est utilisé par défaut et la désactivation de la connexion SSH en root.
 
 
-Pour les contre-mesures pas encore implémentées dans notre réseau, il y a:
-* L'utilisation d'un bastion host pour accéder aux serveurs
+Pour les contre-mesures pas encore implémentées dans notre réseau nous avons utiliser un bastion host pour accéder aux serveurs.
 
 
 ### 2. Sécurisation du système
