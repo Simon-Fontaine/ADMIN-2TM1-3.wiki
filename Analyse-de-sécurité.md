@@ -167,7 +167,7 @@ Cette identification des biens sert de base à l'analyse des risques et à la d�
 | 4 | Panne matérielle | Faible | Fort | Moyen | Backups réguliers |
 | 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | Utilisation de serveurs DNS secondaire |
 | 6 | Fuite des données web | Forte | Moyen | Moyen | Chiffrement (SSL/TLS) |
-| 7 | Injections SQL | Moyenne | Faible | Moyenne | Sécurisation des entrées |
+| 7 | Injections SQL | Moyenne | Faible | Moyenne | Filtrage des entrées |
 | 8 | Service web indisponible | Moyenne | Moyen | Moyen | Monitoring |
 | 9 | Interception d'email | Moyenne | Faible | Faible | TLS | 
 | 10 | Usurpation d'identité par mail | Moyenne | Moyenne | Moyenne | SPF, DKIM et DMARC | 
@@ -219,10 +219,12 @@ Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la ré
 Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui. De plus nous utilisons le protocole HTTPS afin de proteger les échanges de données entre le navigateur web et le serveur web. 
 
 
-### 7. Sécurisation des entrées
+### 7. Filtrage des entrées
 
 
-Voici les contre-mesures pour se protéger des attaques d'injection SQL tels que la mise en place d'un filtre dans le but de permettre la détection et l'identification des tentatives d'injection SQL mais également de les bloquer. De plus nous avons la possibilité de limiter les droits d'accès de l'utilisateur qui intéragi avec la base de données.
+Pour se protéger des attaques d'injection SQL la principale contre mesure est de filtrer les entrées. Cela permet d'éviter que du code SQL malveillant soit injecté dans une URL,...
+
+Il est également possible de limiter les droits d'accès aux utilisateurs pour interagir avec la base de données.
 
 
 
