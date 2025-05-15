@@ -24,7 +24,7 @@ Dans cette analyse nous allons donc identifier les menaces potentielles, évalue
 
 ## 2. Schéma réseau
 
-![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/ec8e1224-6745-4a95-ba84-df5943c583f9)
+![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/5540110f-d72a-44d5-bc3c-c18abf311ef2)
 
 L'infrastructure de WoodyToys comprend trois VPS Debian fournis par OVH:
 
