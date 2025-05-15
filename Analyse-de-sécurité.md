@@ -31,19 +31,19 @@ L'infrastructure de WoodyToys est organisée autour de plusieurs serveurs VPS, c
 
 #### Un DNS secondaire sur un serveur séparé
 
-Nous avons choisi d’installer notre second serveur DNS sur un VPS différent. Ce choix assure la continuité du service de résolution de noms : si le serveur DNS principal rencontre un problème, le serveur secondaire prend le relais, permettant aux utilisateurs d’accéder quand même à nos services. Cette redondance s’appuie sur les bonnes pratiques mondiales et nous protège aussi contre des attaques ciblées qui n’affecteraient qu’un seul serveur DNS.
+Nous avons choisi d'installer notre second serveur DNS sur un VPS différent. Ce choix assure la continuité du service de résolution de noms : si le serveur DNS principal rencontre un problème, le serveur secondaire prend le relais, permettant aux utilisateurs d'accéder quand même à nos services. Cette redondance s'appuie sur les bonnes pratiques mondiales et nous protège aussi contre des attaques ciblées qui n'affecteraient qu'un seul serveur DNS.
 
 #### Isolation de la base de données
 
-Notre base de données fonctionne dans un réseau Docker spécifique et n’est accessible que par le service PHP. Cette isolation renforce la sécurité : même si le serveur web est compromis, un attaquant ne pourra pas accéder directement à la base de données. De plus, l’utilisateur de la base a des droits limités (par exemple, accès en lecture seule pour certaines tâches), ce qui diminue encore les risques.
+Notre base de données fonctionne dans un réseau Docker spécifique et n'est accessible que par le service PHP. Cette isolation renforce la sécurité : même si le serveur web est compromis, un attaquant ne pourra pas accéder directement à la base de données. De plus, l'utilisateur de la base a des droits limités (par exemple, accès en lecture seule pour certaines tâches), ce qui diminue encore les risques.
 
 #### Séparation des services web
 
-Le serveur web (Nginx) et le service PHP sont gérés de façon séparée. Cette organisation permet d’appliquer des règles de sécurité adaptées à chaque service. Le serveur web, qui est exposé à Internet, bénéficie de restrictions strictes, tandis que PHP, qui dialogue avec la base de données, reste protégé dans un environnement plus fermé. Cette approche facilite également la maintenance.
+Le serveur web (Nginx) et le service PHP sont gérés de façon séparée. Cette organisation permet d'appliquer des règles de sécurité adaptées à chaque service. Le serveur web, qui est exposé à Internet, bénéficie de restrictions strictes, tandis que PHP, qui dialogue avec la base de données, reste protégé dans un environnement plus fermé. Cette approche facilite également la maintenance.
 
 #### Le rôle du troisième serveur
 
-Le troisième VPS sert de serveur de secours et de renfort. Il ajoute de la capacité en cas de besoin et permet de tester des modifications avant de les appliquer à l’ensemble de l’infrastructure. Cette flexibilité est importante pour garantir la fiabilité du service tout en continuant à améliorer notre système.
+Le troisième VPS sert de serveur de secours et de renfort. Il ajoute de la capacité en cas de besoin et permet de tester des modifications avant de les appliquer à l'ensemble de l'infrastructure. Cette flexibilité est importante pour garantir la fiabilité du service tout en continuant à améliorer notre système.
 
 Grâce à cette organisation, chaque serveur joue un rôle précis, ce qui améliore la sécurité sans nuire à la disponibilité de nos services. Cette structure cohérente permet à WoodyToys de rester performant et résistant face aux différents risques.
 
@@ -347,3 +347,9 @@ Pour palier aux risques résiduels mise en place de procédures de détection, r
 Pour les axes d'amélioration en continue en faisant de la veille technologique et audits réguliers.
 
 La sécurité étant un processus dynamique, notre approche proactive permettra d'adapter nos défenses à l'évolution des menaces pour garantir la résilience de l'infrastructure WoodyToys.
+
+> [!NOTE]
+>
+> ## Note sur l'utilisation des LLM
+>
+> **Simon Fontaine** : Pour ce travail, j'ai utilisé l'aide de modèles d'intelligence artificielle (LLM) pour la correction orthographique, la reformulation de certains passages et la mise en page du texte. Le contenu technique provient cependant de mes propres recherches et de mon travail.
