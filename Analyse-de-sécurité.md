@@ -8,10 +8,9 @@
 
 ---
 
-
 ## 1. Introduction
 
-Dans le cadre du cours d’Administration Systèmes et Réseaux II, nous avons déployé plusieurs services sur nos VPS pour l’entreprise WoodyToys. Pour cette analyse de sécurité nous allons donc évaluer la sécurité de l’ensemble des services que nous avons mis en place.
+Dans le cadre du cours d'Administration Systèmes et Réseaux II, nous avons déployé plusieurs services sur nos VPS pour l'entreprise WoodyToys. Pour cette analyse de sécurité nous allons donc évaluer la sécurité de l'ensemble des services que nous avons mis en place.
 
 Lors de cette analyse nous allons nous pencher sur les éléments suivants :
 
@@ -20,7 +19,7 @@ Lors de cette analyse nous allons nous pencher sur les éléments suivants :
 * Le service Web
 * Le service Mail
 
-Dans cette analyse nous allons donc identifier les menaces potentielles, évaluer les risques de ces menaces, et proposer des contre-mesures adaptées. 
+Dans cette analyse nous allons donc identifier les menaces potentielles, évaluer les risques de ces menaces, et proposer des contre-mesures adaptées.
 
 ## 2. Schéma réseau
 
@@ -28,25 +27,25 @@ Dans cette analyse nous allons donc identifier les menaces potentielles, évalue
 
 ### Nos choix techniques et leurs raisons
 
-Notre infrastructure WoodyToys s'appuie sur plusieurs VPS avec différentes responsabilités.
+L'infrastructure de WoodyToys est organisée autour de plusieurs serveurs VPS, chacun ayant un rôle bien défini.
 
-#### DNS sur un serveur séparé
+#### Un DNS secondaire sur un serveur séparé
 
-Nous avons placé notre second serveur DNS sur un VPS distinct pour assurer la continuité de la résolution de noms. Si le serveur DNS principal tombe en panne, les utilisateurs peuvent toujours résoudre les noms de domaine via le serveur secondaire. Cette redondance est recommandée par les bonnes pratiques internet. Elle nous protège également contre certaines attaques ciblées qui pourraient viser un seul de nos serveurs DNS.
+Nous avons choisi d’installer notre second serveur DNS sur un VPS différent. Ce choix assure la continuité du service de résolution de noms : si le serveur DNS principal rencontre un problème, le serveur secondaire prend le relais, permettant aux utilisateurs d’accéder quand même à nos services. Cette redondance s’appuie sur les bonnes pratiques mondiales et nous protège aussi contre des attaques ciblées qui n’affecteraient qu’un seul serveur DNS.
 
 #### Isolation de la base de données
 
-La base de données est isolée dans un réseau Docker spécifique, accessible uniquement par le service PHP. Ce choix renforce notre sécurité : même si le serveur web est compromis, un attaquant ne pourrait pas accéder directement aux données. Notre utilisateur de base de données possède également des droits limités (SELECT uniquement pour certaines opérations), ce qui réduit davantage les risques.
+Notre base de données fonctionne dans un réseau Docker spécifique et n’est accessible que par le service PHP. Cette isolation renforce la sécurité : même si le serveur web est compromis, un attaquant ne pourra pas accéder directement à la base de données. De plus, l’utilisateur de la base a des droits limités (par exemple, accès en lecture seule pour certaines tâches), ce qui diminue encore les risques.
 
 #### Séparation des services web
 
-Notre configuration sépare le serveur web (Nginx) du processeur PHP. Cette architecture permet d'appliquer des règles de sécurité différentes à chaque composant. Le serveur web, exposé à Internet, est configuré avec des restrictions strictes, tandis que PHP, qui communique avec la base de données, reste dans un environnement plus contrôlé. Cette séparation facilite aussi la maintenance.
+Le serveur web (Nginx) et le service PHP sont gérés de façon séparée. Cette organisation permet d’appliquer des règles de sécurité adaptées à chaque service. Le serveur web, qui est exposé à Internet, bénéficie de restrictions strictes, tandis que PHP, qui dialogue avec la base de données, reste protégé dans un environnement plus fermé. Cette approche facilite également la maintenance.
 
 #### Le rôle du troisième serveur
 
-Notre troisième VPS sert de secours et de renfort. Il offre une capacité supplémentaire en cas de besoin et nous permet de tester de nouvelles configurations avant de les déployer en production. Cette flexibilité est importante pour maintenir un service fiable tout en faisant évoluer notre infrastructure.
+Le troisième VPS sert de serveur de secours et de renfort. Il ajoute de la capacité en cas de besoin et permet de tester des modifications avant de les appliquer à l’ensemble de l’infrastructure. Cette flexibilité est importante pour garantir la fiabilité du service tout en continuant à améliorer notre système.
 
-Cette organisation entre nos différents serveurs assure une bonne sécurité sans compromettre la disponibilité des services. Chaque élément a sa place et son rôle, créant un ensemble cohérent et résistant face aux menaces potentielles.
+Grâce à cette organisation, chaque serveur joue un rôle précis, ce qui améliore la sécurité sans nuire à la disponibilité de nos services. Cette structure cohérente permet à WoodyToys de rester performant et résistant face aux différents risques.
 
 ## 3. Identification des biens
 
@@ -54,33 +53,33 @@ Bien identifier les biens à protéger est essentiel pour organiser efficacement
 
 ### 3.1 Biens physiques et matériels
 
-Notre infrastructure repose principalement sur trois serveurs VPS hébergés chez OVH. Même s’ils sont virtuels, ces serveurs représentent la base matérielle de nos systèmes. La sécurité physique est principalement assurée par OVH, mais nous restons responsables de leur bonne configuration et gestion.
+Notre infrastructure repose principalement sur trois serveurs VPS hébergés chez OVH. Même s'ils sont virtuels, ces serveurs représentent la base matérielle de nos systèmes. La sécurité physique est principalement assurée par OVH, mais nous restons responsables de leur bonne configuration et gestion.
 
-L’infrastructure réseau, également gérée par OVH, comprend les connexions, les routeurs et d’autres équipements indispensables aux échanges entre nos serveurs et l’extérieur. Un incident sur ces équipements pourrait avoir des conséquences sur l'ensemble de nos services.
+L'infrastructure réseau, également gérée par OVH, comprend les connexions, les routeurs et d'autres équipements indispensables aux échanges entre nos serveurs et l'extérieur. Un incident sur ces équipements pourrait avoir des conséquences sur l'ensemble de nos services.
 
 ### 3.2 Biens logiques
 
-Les biens logiques correspondent à l’ensemble des éléments fonctionnels nécessaires au bon fonctionnement de notre infrastructure. On les distingue en deux sous-catégories.
+Les biens logiques correspondent à l'ensemble des éléments fonctionnels nécessaires au bon fonctionnement de notre infrastructure. On les distingue en deux sous-catégories.
 
 #### 3.2.1 Systèmes et services
 
-Tous nos services reposent sur le système d’exploitation Debian. À partir de cette base, nous utilisons BIND9 pour le DNS, NGINX et PHP pour le web, MariaDB pour la gestion des bases de données, ainsi que Docker-mailserver pour les emails.
+Tous nos services reposent sur le système d'exploitation Debian. À partir de cette base, nous utilisons BIND9 pour le DNS, NGINX et PHP pour le web, MariaDB pour la gestion des bases de données, ainsi que Docker-mailserver pour les emails.
 
-La gestion de ces services se fait principalement via Docker Engine, ce qui facilite leur déploiement et leur maintenance. Pour renforcer la sécurité, nous utilisons le pare-feu UFW et l’outil Fail2Ban, qui bloque automatiquement les tentatives d’intrusion répétées.
+La gestion de ces services se fait principalement via Docker Engine, ce qui facilite leur déploiement et leur maintenance. Pour renforcer la sécurité, nous utilisons le pare-feu UFW et l'outil Fail2Ban, qui bloque automatiquement les tentatives d'intrusion répétées.
 
-Tous ces composants étant interdépendants, une défaillance de l’un peut affecter les autres. C’est pourquoi une protection globale est nécessaire.
+Tous ces composants étant interdépendants, une défaillance de l'un peut affecter les autres. C'est pourquoi une protection globale est nécessaire.
 
 #### 3.2.2 Données
 
 Notre infrastructure gère différents types de données importantes : zones DNS et clés DNSSEC, contenus du site web et du blog, informations des bases de données produits, emails, certificats et clés de sécurité, fichiers de configuration, journaux système et sauvegardes régulières.
 
-Chaque type de données demande une attention particulière selon son niveau de sensibilité et d’importance pour nos services.
+Chaque type de données demande une attention particulière selon son niveau de sensibilité et d'importance pour nos services.
 
 ### 3.3 Biens immatériels
 
-Enfin, au-delà des aspects techniques, notre infrastructure soutient aussi des biens immatériels essentiels. Il s’agit notamment de la réputation de l’entreprise, fortement liée à la fiabilité de nos services. La confiance de nos clients peut être mise à mal en cas de fuite de données ou d’indisponibilité prolongée. Le respect des règles, comme le RGPD, est également essentiel pour éviter toute sanction. Enfin, assurer la disponibilité continue de nos services est primordial pour la bonne marche de l’entreprise.
+Enfin, au-delà des aspects techniques, notre infrastructure soutient aussi des biens immatériels essentiels. Il s'agit notamment de la réputation de l'entreprise, fortement liée à la fiabilité de nos services. La confiance de nos clients peut être mise à mal en cas de fuite de données ou d'indisponibilité prolongée. Le respect des règles, comme le RGPD, est également essentiel pour éviter toute sanction. Enfin, assurer la disponibilité continue de nos services est primordial pour la bonne marche de l'entreprise.
 
-Cette identification des biens sert de base à l’analyse des risques et à la définition des mesures de protection adaptées, que nous aborderons dans la suite du document.
+Cette identification des biens sert de base à l'analyse des risques et à la définition des mesures de protection adaptées, que nous aborderons dans la suite du document.
 
 ## 4. Vulnérabilités et menaces
 
@@ -223,7 +222,7 @@ Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de c
 ### 7. Sécurisation des entrées
 
 
-Voici les contre-mesures pour se protéger des attaques d’injection SQL tels que la mise en place d'un filtre dans le but de permettre la détection et l'identification des tentatives d’injection SQL mais également de les bloquer. De plus nous avons la possibilité de limiter les droits d’accès de l'utilisateur qui intéragi avec la base de données.
+Voici les contre-mesures pour se protéger des attaques d'injection SQL tels que la mise en place d'un filtre dans le but de permettre la détection et l'identification des tentatives d'injection SQL mais également de les bloquer. De plus nous avons la possibilité de limiter les droits d'accès de l'utilisateur qui intéragi avec la base de données.
 
 
 
@@ -235,14 +234,14 @@ Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trou
 
 ### 9. TLS
 
-L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement de sécuriser les échanges d’e-mails. Les données sont chiffées pendant le transport et donc même si quelqu'un intercepte mon message, il lui sera impossible de le lire ou de le modifier.
+L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement de sécuriser les échanges d'e-mails. Les données sont chiffées pendant le transport et donc même si quelqu'un intercepte mon message, il lui sera impossible de le lire ou de le modifier.
 
 
 ### 10. SPF, DKIM et DMARC
 
 * SPF (Sender Policy Framework) permet de spécifier quels serveurs sont autorisés à envoyer des e-mails pour notre nom de domaine.
 
-* DKIM (DomainKeys Identified Mail) fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l’e-mail peut vérifier cette signature pour s’assurer que le message n’a pas été modifié et qu’il vient bien de notre domaine.
+* DKIM (DomainKeys Identified Mail) fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l'e-mail peut vérifier cette signature pour s'assurer que le message n'a pas été modifié et qu'il vient bien de notre domaine.
 
 * DMARC (Domain-based Message Authentication, Reporting & Conformance) permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
 
