@@ -26,22 +26,6 @@ Dans cette analyse nous allons donc identifier les menaces potentielles, évalue
 
 ![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/5540110f-d72a-44d5-bc3c-c18abf311ef2)
 
-L'infrastructure de WoodyToys comprend trois VPS Debian fournis par OVH:
-
-- **VPS 1 (54.36.181.87)**: Serveur principal
-  * DNS Primaire (ns.m1-3.ephec-ti.be): ports 53/TCP et UDP
-  * Serveur Web NGINX: ports 80 et 443/TCP
-  * Services PHP et MariaDB
-  * Serveur Mail: ports 25, 143, 465, 587 et 993/TCP
-
-- **VPS 2 (54.36.182.168)**: DNS Secondaire
-  * Service DNS (ns2.m1-3.ephec-ti.be): ports 53/TCP et UDP
-
-- **VPS 3 (54.36.181.115)**: Serveur de secours
-  * Actuellement configuré comme nœud worker Swarm
-
-Les trois serveurs sont configurés en cluster Docker Swarm pour assurer la haute disponibilité.
-
 ## 3. Identification des biens
 
 ### 3.1 Biens physiques/matériels
