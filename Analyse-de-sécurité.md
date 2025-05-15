@@ -50,35 +50,37 @@ Cette organisation entre nos différents serveurs assure une bonne sécurité sa
 
 ## 3. Identification des biens
 
+Bien identifier les biens à protéger est essentiel pour organiser efficacement la sécurité de notre infrastructure. Pour WoodyToys, nous distinguons trois grandes catégories de biens.
+
 ### 3.1 Biens physiques et matériels
-- Trois serveurs VPS OVH
-- Infrastructure réseau sous-jacente
+
+Notre infrastructure repose principalement sur trois serveurs VPS hébergés chez OVH. Même s’ils sont virtuels, ces serveurs représentent la base matérielle de nos systèmes. La sécurité physique est principalement assurée par OVH, mais nous restons responsables de leur bonne configuration et gestion.
+
+L’infrastructure réseau, également gérée par OVH, comprend les connexions, les routeurs et d’autres équipements indispensables aux échanges entre nos serveurs et l’extérieur. Un incident sur ces équipements pourrait avoir des conséquences sur l'ensemble de nos services.
 
 ### 3.2 Biens logiques
+
+Les biens logiques correspondent à l’ensemble des éléments fonctionnels nécessaires au bon fonctionnement de notre infrastructure. On les distingue en deux sous-catégories.
+
 #### 3.2.1 Systèmes et services
-- Systèmes Debian
-- Services DNS (BIND9)
-- Serveur Web (NGINX et PHP)
-- Base de données (MariaDB)
-- Serveur Mail (Docker-mailserver)
-- Docker Engine et Swarm
-- Pare-feu (UFW) et sécurité (Fail2Ban)
+
+Tous nos services reposent sur le système d’exploitation Debian. À partir de cette base, nous utilisons BIND9 pour le DNS, NGINX et PHP pour le web, MariaDB pour la gestion des bases de données, ainsi que Docker-mailserver pour les emails.
+
+La gestion de ces services se fait principalement via Docker Engine, ce qui facilite leur déploiement et leur maintenance. Pour renforcer la sécurité, nous utilisons le pare-feu UFW et l’outil Fail2Ban, qui bloque automatiquement les tentatives d’intrusion répétées.
+
+Tous ces composants étant interdépendants, une défaillance de l’un peut affecter les autres. C’est pourquoi une protection globale est nécessaire.
 
 #### 3.2.2 Données
-- Zones DNS et clés DNSSEC
-- Contenu web et blog
-- Base de données produits
-- Emails utilisateurs
-- Certificats TLS/SSL
-- Clés de sécurité (DKIM, SSH)
-- Configurations et journaux
-- Sauvegardes
+
+Notre infrastructure gère différents types de données importantes : zones DNS et clés DNSSEC, contenus du site web et du blog, informations des bases de données produits, emails, certificats et clés de sécurité, fichiers de configuration, journaux système et sauvegardes régulières.
+
+Chaque type de données demande une attention particulière selon son niveau de sensibilité et d’importance pour nos services.
 
 ### 3.3 Biens immatériels
-- Réputation de WoodyToys
-- Confiance des clients
-- Conformité réglementaire (RGPD)
-- Disponibilité des services
+
+Enfin, au-delà des aspects techniques, notre infrastructure soutient aussi des biens immatériels essentiels. Il s’agit notamment de la réputation de l’entreprise, fortement liée à la fiabilité de nos services. La confiance de nos clients peut être mise à mal en cas de fuite de données ou d’indisponibilité prolongée. Le respect des règles, comme le RGPD, est également essentiel pour éviter toute sanction. Enfin, assurer la disponibilité continue de nos services est primordial pour la bonne marche de l’entreprise.
+
+Cette identification des biens sert de base à l’analyse des risques et à la définition des mesures de protection adaptées, que nous aborderons dans la suite du document.
 
 ## 4. Vulnérabilités et menaces
 
