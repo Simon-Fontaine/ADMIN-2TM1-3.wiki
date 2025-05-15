@@ -249,6 +249,10 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 Malgré les contre-mesures mises en place, certains risques persistent. Nous détaillons ici les procédures de détection, réaction et récupération face à ces risques résiduels.
 
+## 7. Gestion des risques résiduels
+
+Malgré les contre-mesures mises en place, certains risques persistent. Nous détaillons ici les procédures de détection, réaction et récupération face à ces risques résiduels.
+
 ### 7.1 Procédures de détection
 
 #### 7.1.1 Surveillance des infrastructures
@@ -257,20 +261,18 @@ Pour l'ensemble de nos VPS et du service DNS nous avons penser à mettre en plac
 
 #### 7.1.2 Détection d'intrusion
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via à la signature électronique.(" La signature électronique consiste à hacher un fichier puis le signer avec la clé privé. Ensuite on envoie le même fichier et la signature électronique.")
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via à la signature électronique.
  
 ### 7.2 Procédures de réaction
 
 #### 7.2.1 Plan d'intervention en cas d'incident (IRP)
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des procédure documentée détaillant les étapes à suivre, effectuer une liste des personnes à contacter selon la gravité du problème, et mettre en palce des formations et des sensibilisations obligatoires tous les 6 mois.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des procédures documentées détaillant les étapes à suivre et mettre en place des formations et des sensibilisations obligatoires tous les 6 mois.
+Pour les procédure nous trouverons une liste des personnes à contacter selon la gravité et l'incident du problème, mais aussi les démarches à suivres selon les incident.
 
 #### 7.2.2 Analyse et remédiation
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Analyse pour déterminer la cause et l'étendue de l'incident.
-- Documentation détaillée de l'incident pour amélioration future.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des analyses pour déterminer la cause et l'étendue de l'incident. et de rédiger des documentations détaillées sur les incidents passés pour amélioration future.
 
 ### 7.3 Procédures de récupération
 
