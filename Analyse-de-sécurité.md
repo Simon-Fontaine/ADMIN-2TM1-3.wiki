@@ -246,12 +246,12 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 #### 7.1.1 Surveillance des infrastructures
 
-Pour l'ensemble de nos VPS et du service DNS nous avons penser à mettre en place d'un outil de monitoring/supervision (comme LogicMonitor) pour objectif sont de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau). Et de mettre en place un suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron) pour objectifs sont d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
+Pour l'ensemble de nos VPS et du service DNS nous avons penser à mettre en place d'un outil de monitoring/supervision (comme LogicMonitor) pour objectif de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau). Et de mettre en place un suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron) pour objectif d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
 
 #### 7.1.2 Détection d'intrusion
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via un système de hachage.
-
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via à la signature électronique.(" La signature électronique consiste à hacher un fichier puis le signer avec la clé privé. Ensuite on envoie le même fichier et la signature électronique.")
+ 
 ### 7.2 Procédures de réaction
 
 #### 7.2.1 Plan d'intervention en cas d'incident (IRP)
