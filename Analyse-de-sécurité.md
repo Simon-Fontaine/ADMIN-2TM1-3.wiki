@@ -278,27 +278,16 @@ Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à eff
 
 #### 7.3.1 Restauration des données
 
-Pour les VPS :
-
-- RPO (Recovery Point Objective) : 12 heures maximum.
-- Procédures documentées de restauration des sauvegardes de la base de données.
-- Vérification de l'intégrité des données restaurées.
+Pour les VPS ; premièrement le RPO (Recovery Point Objective) nous pensions avoir besoin 12 heures maximum. Car notre projet n'est pas aussi grand qu'un projet d'entreprise et que nous sommes étudiants donc nous ne sommes pas toujours disponible. Deuxièmement des procédures documentées de restauration des sauvegardes de la base de données. Enfin une vérification de l'intégrité des données restaurées.
 
 #### 7.3.2 Réactivation des services
 
-Pour les services (DNS, Web, Mail) :
+Pour les services (DNS, Web, Mail) ; premièrement pour RTO (Recovery Time Objective) nous pensions pour les Service suivants : DNS (facilité par le DNS secondaire déjà en place), Web et Mail seront reactivé en 2 heures maximum. Deuxièmement des procédures de redémarrage progressif des services et enfin une validation des fonctionnalités avant remise en production.
 
-- RTO (Recovery Time Objective) :
-  * Service DNS : 2 heures maximum (facilité par le DNS secondaire déjà en place).
-  * Service Web : 2 heures maximum.
-  * Service Mail : 2 heures maximum.
-- Procédures de redémarrage progressif des services.
-- Validation des fonctionnalités avant remise en production.
 
 #### 7.3.3 Communication de crise
 
-- Plan de communication interne et externe.
-- Procédures documentées décrivant les étapes à suivre en cas d'incident.
+Nous avons pensé à mettre en palce un plan de communication interne et externe dans le but d'avoir un plan d'action pour eviter la panique qui sera accompagné par des procédures documentées décrivant les étapes à suivre en cas d'incident.
 
 ## 8. Amélioration continue
 
