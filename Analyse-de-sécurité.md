@@ -295,40 +295,19 @@ Pour maintenir un niveau de sécurité adéquat dans le temps, un processus d'am
 
 ### 8.1 Veille technologique
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Suivi des vulnérabilités et correctifs pour tous les logiciels utilisés.
-- Surveillance des nouvelles menaces émergentes.
-- Documentation sur les anciennes et nouvelles technologies.
-- Objectif : 
-  * Maintenir nos systèmes à jour.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place un suivi des vulnérabilités et correctifs pour tous les logiciels utilisés, puis surveillance des nouvelles menaces émergentes et de la documentation sur les anciennes et nouvelles technologies afin de maintenir nos systèmes à jour.
 
 ### 8.2 Tests et audits réguliers
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Audits de configuration semestriels.
-- Tests de restauration automatisés des sauvegardes (trimestriels).
-- Exercices de simulation d'incident.
-- Objectifs :
-  * Suivre l'évolution de la sécurité des systèmes.
-  * Être préparé en cas de panne.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place des audits de configuration semestriels, des tests de restauration automatisés des sauvegardes (trimestriels) et des exercices de simulation d'incident. Afin d'avoir une évolution des systemes de sécurités et d'être préparer en cas de panne.
 
 ### 8.3 Révision de la politique de sécurité
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Faire un point sur les exigences de sécurité tous les 6 mois.
-- Réévaluation des risques à chaque changement majeur d'infrastructure.
-- Adaptation des contre-mesures en fonction de l'évolution des menaces.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place des rendez-vous pour les exigences de sécurité tous les 6 mois, la réévaluation des risques à chaque changement majeur d'infrastructure et d'adaptation des contre-mesures en fonction de l'évolution des menaces.
 
 ### 8.4 Documentation et formation
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) :
-
-- Mise à jour régulière des procédures.
-- Formation continue des administrateurs systèmes.
-- Sensibilisation des utilisateurs aux bonnes pratiques de sécurité.
+Pour l'ensemble de nos VPS et services  nous avons pensé à mettre en place une mise à jour régulière des procédures, ainsi que des formations continues pour des administrateurs systèmes et une sensibilisation des utilisateurs aux bonnes pratiques de sécurité.
 
 ## 9. Conclusion
 
