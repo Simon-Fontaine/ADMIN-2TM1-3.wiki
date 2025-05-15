@@ -246,13 +246,7 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 #### 7.1.1 Surveillance des infrastructures
 
-Pour l'ensemble de nos VPS et du service DNS :
-
-Mise en place d'un outil de monitoring/supervision (comme LogicMonitor). 
-Ces objectifs sont de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau).
-
-Suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron).
-Ces objectifs sont d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
+Pour l'ensemble de nos VPS et du service DNS nous avons penser à mettre en place d'un outil de monitoring/supervision (comme LogicMonitor) pour objectif sont de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau). Et de mettre en place un suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron) pour objectifs sont d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
 
 #### 7.1.2 Détection d'intrusion
 
