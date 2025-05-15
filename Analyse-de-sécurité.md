@@ -26,9 +26,31 @@ Dans cette analyse nous allons donc identifier les menaces potentielles, évalue
 
 ![Schéma du réseau WoodyToys](https://github.com/user-attachments/assets/5540110f-d72a-44d5-bc3c-c18abf311ef2)
 
+### Nos choix techniques et leurs raisons
+
+Notre infrastructure WoodyToys s'appuie sur plusieurs VPS avec différentes responsabilités.
+
+#### DNS sur un serveur séparé
+
+Nous avons placé notre second serveur DNS sur un VPS distinct pour assurer la continuité de la résolution de noms. Si le serveur DNS principal tombe en panne, les utilisateurs peuvent toujours résoudre les noms de domaine via le serveur secondaire. Cette redondance est recommandée par les bonnes pratiques internet. Elle nous protège également contre certaines attaques ciblées qui pourraient viser un seul de nos serveurs DNS.
+
+#### Isolation de la base de données
+
+La base de données est isolée dans un réseau Docker spécifique, accessible uniquement par le service PHP. Ce choix renforce notre sécurité : même si le serveur web est compromis, un attaquant ne pourrait pas accéder directement aux données. Notre utilisateur de base de données possède également des droits limités (SELECT uniquement pour certaines opérations), ce qui réduit davantage les risques.
+
+#### Séparation des services web
+
+Notre configuration sépare le serveur web (Nginx) du processeur PHP. Cette architecture permet d'appliquer des règles de sécurité différentes à chaque composant. Le serveur web, exposé à Internet, est configuré avec des restrictions strictes, tandis que PHP, qui communique avec la base de données, reste dans un environnement plus contrôlé. Cette séparation facilite aussi la maintenance.
+
+#### Le rôle du troisième serveur
+
+Notre troisième VPS sert de secours et de renfort. Il offre une capacité supplémentaire en cas de besoin et nous permet de tester de nouvelles configurations avant de les déployer en production. Cette flexibilité est importante pour maintenir un service fiable tout en faisant évoluer notre infrastructure.
+
+Cette organisation entre nos différents serveurs assure une bonne sécurité sans compromettre la disponibilité des services. Chaque élément a sa place et son rôle, créant un ensemble cohérent et résistant face aux menaces potentielles.
+
 ## 3. Identification des biens
 
-### 3.1 Biens physiques/matériels
+### 3.1 Biens physiques et matériels
 - Trois serveurs VPS OVH
 - Infrastructure réseau sous-jacente
 
