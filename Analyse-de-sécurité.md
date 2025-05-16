@@ -162,7 +162,7 @@ Cette identification des biens sert de base à l'analyse des risques et à la d�
 |   | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |--------|--------|--------|--------|-------|--------|
 | 1 | Accès au VPS pas autorisé | Moyenne | Fort | Fort | Sécurisation de l'accès SSH |
-| 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Sécurisation du système | 
+| 2 | Exploitation d'une faille de sécurité | Forte | Fort | Fort | Sécurisation du système avec un pare-feu et avec Fail2Ban | 
 | 3 | Attaques DDoS | Moyenne | Moyen | Fort | Firewall, fail2ban |
 | 4 | Panne matérielle | Faible | Fort | Moyen | Backups réguliers |
 | 5 | Service DNS indisponible | Moyenne | Moyen | Moyen | Utilisation de serveurs DNS secondaire |
@@ -188,12 +188,9 @@ Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il 
 Pour les contre-mesures pas encore implémentées dans notre réseau nous avons utilisé un bastion host pour accéder aux serveurs.
 
 
-**Validation:**
 
+### 2. Sécurisation du système avec un pare-feu et avec Fail2Ban
 
-
-
-### 2. Sécurisation du système
 
 Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurité, nous avons déjà configuré un pare-feu UFW, paramétré les systèmes afin de faire les mises à jour automatiques et l'utilisation Fail2Ban pour contrer les attaques par brute force. 
 
@@ -251,6 +248,17 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 * DKIM (DomainKeys Identified Mail) fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l'e-mail peut vérifier cette signature pour s'assurer que le message n'a pas été modifié et qu'il vient bien de notre domaine.
 
 * DMARC (Domain-based Message Authentication, Reporting & Conformance) permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams, les accepter ou les rejeter.
+
+
+### Validation et suivi des contre-mesures:
+
+Pour s'assurer que les contre-mesures fonctionnent correctement et efficacement, il est nécaissaire de les tester au moment du déploiement. 
+
+Pour la **sécurisation de l'accès SSH** on a vérifié que la connection avec mot de passe a été désactivée et qu'il est uniquement possible de se connecter à nos VPS avec les clés autorisées. Pour vérifier le bon fonctionnement du **Fail2Ban **il faut essayer de faires pluisieur connections qui ne devraient pas être autorisées et vérifier que le Fail2Ban réagit correctement et que la connection ne se fait pas. On a également vérifier que seul les ports nécaissaire dans notre réseau sont ouverts.  
+
+
+
+
 
 
 ## 7. Gestion des risques résiduels
