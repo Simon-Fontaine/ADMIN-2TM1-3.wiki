@@ -347,3 +347,5 @@ La sécurité étant un processus dynamique, notre approche proactive permettra 
 > **Simon Fontaine** : Pour ce travail, j'ai utilisé l'aide de modèles d'intelligence artificielle (LLM) pour la correction orthographique, la reformulation de certains passages et la mise en page du texte. Le contenu technique provient cependant de mes propres recherches et de mon travail.
 >
 > **Patrycja Drewnowska** : J'ai utilisé des LLM pour m'aider à corriger les fautes d'orthographe, de syntaxe et pour m'aider à reformuler certaines phrases afin de rendre le texte plus fluide.
+>
+>**Antoine Brazier** : Pour ce travail, j'ai utilisé des LLM dans le but de corriger mes fautes d'orthographe.
