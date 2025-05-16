@@ -256,20 +256,20 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 Pour s'assurer que les contre-mesures fonctionnent correctement et efficacement, il est important de les tester au moment du déploiement et de faire un suivi régulier. 
 
-Lorsque nous avons **sécurisé l'accès SSH** on a vérifié que la connexion par mot de passe était bien désactivée et qu'il était uniquement possible de se connecter aux VPS avec une clé autorisée. 
+* Lorsque nous avons **sécurisé l'accès SSH** on a vérifié que la connexion par mot de passe était bien désactivée et qu'il était uniquement possible de se connecter aux VPS avec une clé autorisée. 
 
-Pour vérifier le bon fonctionnement du **Fail2Ban** nous avons tenté plusieurs connexions ratées et grace au Fail2Ban la connexion ne s'est pas faite et l'adresse ip a été bannie. Nous avons également vérifié que seuls les ports nécaissaire étaient ouverts dans la configuration de notre pare-feu.  
+* Pour vérifier le bon fonctionnement du **Fail2Ban** nous avons tenté plusieurs connexions ratées et grace au Fail2Ban la connexion ne s'est pas faite et l'adresse ip a été bannie. Nous avons également vérifié que seuls les ports nécaissaires étaient ouverts dans la configuration de notre pare-feu.  
 
-Pour SPF, DKIM et DMARC nous avons vérifier leurs bon fonctionnement avec des outils adapté comme **mxtoolbox** et **dkimvalidator**. Afin de vérifier que les spams fonctionne bien nous avons volontairement envoyé un mail considéré comme un spam pour vérifié qu'il a bien été mis dans les spam, et cela a fonctionné.
+* Pour **SPF, DKIM et DMARC** nous avons utilisé des outils adapté comme **mxtoolbox** et **dkimvalidator** pour vérifier qu'ils fonctionnent correctement. Afin de vérifier que les spams fonctionne bien nous avons volontairement envoyé un mail considéré comme un spam et il a bieb été placé dans le dossier des spams.
 
-Pour vérifier le bon fonctionnement des certificat SSL/TLS, il suffi de simplement se rendre sur notre site web et vérifier que la connection se fait bien en HTTPS et plus en HTTP. Il est également intéressant de vérifier régulièrement si la date d'expiration des certificats est proche afin de les renouveller au plus vite.
+* Pour vérifier le bon fonctionnement des certificat SSL/TLS, il suffi de simplement se rendre sur notre site web et vérifier que la connexion se fait bien en HTTPS et plus en HTTP. Il est également intéressant de surveiller régulièrement la date d'expiration des certificats afin de les renouveller à temps.
 
 
 Pour assurer le bon fonctionnement de ces contre-mesures à long terme, il est nécessaire de vérifier certaines d'entre elles régulièrement.
 
-Pour les backup qu'on fais, il serait intéressant de vérifier tous les 1 ou 2 mois si les backup se font toujours correctement. 
+Pour les backups, il serait intéressant de vérifier tous les 1 ou 2 mois si les sauvegardes se font toujours correctement et qu'elles sont utilisables. 
 
-Si un jours nous metton en place des outils de monitoring comme par exemple Prometheus, il serais également interessant de vérifier régulièrement le monitoring et pour plus d'efficacité, on pourais même mettre des alertes qui nous préviennent des problèmes sur notre réseau.
+Si un jours nous metton en place des outils de monitoring comme par exemple Prometheus, il sera également interessant de vérifier régulièrement le tableau de bord et de mettre des alertes qui nous préviennent rapidement des problèmes sur notre réseau.
 
 
 
@@ -347,3 +347,4 @@ La sécurité étant un processus dynamique, notre approche proactive permettra 
 > ## Note sur l'utilisation des LLM
 >
 > **Simon Fontaine** : Pour ce travail, j'ai utilisé l'aide de modèles d'intelligence artificielle (LLM) pour la correction orthographique, la reformulation de certains passages et la mise en page du texte. Le contenu technique provient cependant de mes propres recherches et de mon travail.
+> **Patrycja Drewnowska** : J'ai utilisé des LLM pour m'aider à corriger les fautes d'orthographe, de syntaxe et pour m'aider à reformuler certaines phrases afin de rendre le texte plus fluide.
