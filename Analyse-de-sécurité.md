@@ -178,7 +178,7 @@ Cette identification des biens sert de base à l'analyse des risques et à la d�
 ## 6. Contre-mesures
 
 
-Pour chaque menaces qu'on a identifiée dans le tableau ci-desssus, on va proposer des contre-mesures : 
+Pour chaque menaces que nous avons identifiée dans le tableau ci-desssus, nous allons proposer des contre-mesures : 
 
 ### 1. Sécurisation de l'accès SSH
 
@@ -186,6 +186,11 @@ Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il 
 
 
 Pour les contre-mesures pas encore implémentées dans notre réseau nous avons utiliser un bastion host pour accéder aux serveurs.
+
+
+**Validation:**
+
+
 
 
 ### 2. Sécurisation du système
