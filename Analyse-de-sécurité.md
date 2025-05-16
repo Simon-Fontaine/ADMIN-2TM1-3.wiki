@@ -224,9 +224,9 @@ Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de c
 ### 7. Filtrage des entrées
 
 
-Pour se protéger des attaques d'injection SQL, la principale contre mesure est de filtrer les entrées. Cela permet d'éviter que du code SQL malveillant soit injecté dans une URL,...
+Pour se protéger des attaques d'injection SQL, la principale contre mesure est de filtrer les entrées. Cela permet d'éviter que du code SQL malveillant soit injecté dans une URL ou un formulaire par exemple.
 
-Il est également possible de limiter les droits d'accès aux utilisateurs pour interagir avec la base de données.
+Il est également possible de limiter les droits d'accès aux utilisateurs pour interagir avec la base de données cela rends le tous plus sécurisé. La base de donnée est un élément important d'une infrastructure réseau et il est donc important de la protéger et en n'autorisant qu'un nombre limité d'utilisateur qui peuvent intéragir avec, cela peremet de la rendre plus sécurisé.
 
 
 
@@ -252,12 +252,22 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 ### Validation et suivi des contre-mesures:
 
-Pour s'assurer que les contre-mesures fonctionnent correctement et efficacement, il est nécaissaire de les tester au moment du déploiement. 
+Pour s'assurer que les contre-mesures fonctionnent correctement et efficacement, il est important de les tester au moment du déploiement et de faire un suivi régulier. 
 
-Pour la **sécurisation de l'accès SSH** on a vérifié que la connection avec mot de passe a été désactivée et qu'il est uniquement possible de se connecter à nos VPS avec les clés autorisées. Pour vérifier le bon fonctionnement du **Fail2Ban **il faut essayer de faires pluisieur connections qui ne devraient pas être autorisées et vérifier que le Fail2Ban réagit correctement et que la connection ne se fait pas. On a également vérifier que seul les ports nécaissaire dans notre réseau sont ouverts.  
+Lorsque nous avons **sécurisé l'accès SSH** on a vérifié que la connexion par mot de passe était bien désactivée et qu'il était uniquement possible de se connecter aux VPS avec une clé autorisée. 
+
+Pour vérifier le bon fonctionnement du **Fail2Ban** nous avons tenté plusieurs connexions ratées et grace au Fail2Ban la connexion ne s'est pas faite et l'adresse ip a été bannie. Nous avons également vérifié que seuls les ports nécaissaire étaient ouverts dans la configuration de notre pare-feu.  
+
+Pour SPF, DKIM et DMARC nous avons vérifier leurs bon fonctionnement avec des outils adapté comme **mxtoolbox** et **dkimvalidator**. Afin de vérifier que les spams fonctionne bien nous avons volontairement envoyé un mail considéré comme un spam pour vérifié qu'il a bien été mis dans les spam, et cela a fonctionné.
+
+Pour vérifier le bon fonctionnement des certificat SSL/TLS, il suffi de simplement se rendre sur notre site web et vérifier que la connection se fait bien en HTTPS et plus en HTTP. Il est également intéressant de vérifier régulièrement si la date d'expiration des certificats est proche afin de les renouveller au plus vite.
 
 
+Pour assurer le bon fonctionnement de ces contre-mesures à long terme, il est nécessaire de vérifier certaines d'entre elles régulièrement.
 
+Pour les backup qu'on fais, il serait intéressant de vérifier tous les 1 ou 2 mois si les backup se font toujours correctement. 
+
+Si un jours nous metton en place des outils de monitoring comme par exemple Prometheus, il serais également interessant de vérifier régulièrement le monitoring et pour plus d'efficacité, on pourais même mettre des alertes qui nous préviennent des problèmes sur notre réseau.
 
 
 
