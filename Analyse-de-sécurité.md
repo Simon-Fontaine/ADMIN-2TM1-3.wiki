@@ -265,9 +265,7 @@ Pour **SPF, DKIM et DMARC** nous avons utilisé des outils adapté comme **mxtoo
 Pour vérifier le bon fonctionnement des certificat SSL/TLS, il suffi de simplement se rendre sur notre site web et vérifier que la connexion se fait bien en HTTPS et plus en HTTP. Il est également intéressant de surveiller régulièrement la date d'expiration des certificats afin de les renouveller à temps.
 
 
-Pour assurer le bon fonctionnement de ces contre-mesures à long terme, il est nécessaire de vérifier certaines d'entre elles régulièrement.
-
-Pour les backups, il serait intéressant de vérifier tous les 1 ou 2 mois si les sauvegardes se font toujours correctement et qu'elles sont utilisables. 
+Pour assurer le bon fonctionnement de ces contre-mesures à long terme, il est nécessaire de vérifier certaines d'entre elles régulièrement. Par exemple, pour les backups, il serait intéressant de vérifier tous les 1 ou 2 mois si les sauvegardes se font toujours correctement et qu'elles sont utilisables. 
 
 Si un jours nous metton en place des outils de monitoring comme par exemple Prometheus, il sera également interessant de vérifier régulièrement le tableau de bord et de mettre des alertes qui nous préviennent rapidement des problèmes sur notre réseau.
 
