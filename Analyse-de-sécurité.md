@@ -178,14 +178,14 @@ Cette identification des biens sert de base à l'analyse des risques et à la d�
 ## 6. Contre-mesures
 
 
-Pour chaque menaces que nous avons identifiée dans le tableau ci-desssus, nous allons proposer des contre-mesures : 
+Pour chaque menace que nous avons identifiée dans le tableau ci-dessus, nous allons proposer des contre-mesures : 
 
 ### 1. Sécurisation de l'accès SSH
 
 Pour pouvoir contrer les menaces liées à l'accès non autorisé à nos VPS il faut sécuriser l'accès SSH. Pour faire cela nous avons déjà implémenté tels que l'authentification par clé SSH au lieu d'utiliser un mot de passe, de plus le changement du port SSH qui est utilisé par défaut et la désactivation de la connexion SSH en root.
 
 
-Pour les contre-mesures pas encore implémentées dans notre réseau nous avons utiliser un bastion host pour accéder aux serveurs.
+Pour les contre-mesures pas encore implémentées dans notre réseau nous avons utilisé un bastion host pour accéder aux serveurs.
 
 
 **Validation:**
@@ -195,53 +195,53 @@ Pour les contre-mesures pas encore implémentées dans notre réseau nous avons 
 
 ### 2. Sécurisation du système
 
-Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurités, nous avons déjà configué un pare-feu UFW, paramètre les systèmes afin de faire les mises à jour automatiques et l'utilisation Fail2Ban pour contrer les attaques par brute force. 
+Pour pouvoir contrer les menaces liées à l'exploitation des failles de sécurité, nous avons déjà configuré un pare-feu UFW, paramétré les systèmes afin de faire les mises à jour automatiques et l'utilisation Fail2Ban pour contrer les attaques par brute force. 
 
 
-Pour les contre-mesures pas encore implémentées, nous avons pensés à effectuer régulièrement des analyses nos fichiers de logs pour pouvoir voir si il y a des comportements inhabituels, repérer les tentatives d'intrusion et les erreurs.
+Pour les contre-mesures pas encore implémentées, nous avons pensé à effectuer régulièrement des analyses de nos fichiers de logs pour pouvoir voir s'il y a des comportements inhabituels, repérer les tentatives d'intrusion et les erreurs.
 
 
 ### 3. Firewall, fail2ban 
 
-Afin d'éviter les attaques DDoS, nous avons configurer un firewall et nous utilisons Fail2Ban.
+Afin d'éviter les attaques DDoS, nous avons configuré un firewall et nous utilisons Fail2Ban.
 
 
 ### 4. Backups réguliers
 
-Les contre-mesures pour les pannes matérielles que nous avons implémentées est d'effectuer une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel.
+Les contre-mesures pour les pannes matérielles que nous avons implémentées sont d'effectuer une sauvegarde régulière de la base de données afin de limiter les dégâts en cas de perte du matériel.
 
 
 Les autres contre-mesures qu'on pourrait encore implémenter sont de répliquer les services implémentés sur tous les VPS. Ainsi, si le VPS principal tombe en panne, les autres VPS vont pouvoir prendre le relais et les services pourront continuer de tourner, et de sauvegarder les fichiers de configuration Docker afin de pouvoir facilement et rapidement recréer tout notre réseau.
 
 
-### 5. Utilisation de serveurs DNS secondaire 
+### 5. Utilisation de serveurs DNS secondaires 
 
-Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la résolution des noms même DNS primaire ne fonctionne plus.
+Nous avons mis en place un serveur DNS secondaire afin de pouvoir assurer la résolution des noms, même si le DNS primaire ne fonctionne plus.
 
 
 ### 6. Chiffrement (SSL/TLS)
 
-Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modifier des données par n'importe qui. De plus nous utilisons le protocole HTTPS afin de proteger les échanges de données entre le navigateur web et le serveur web. 
+Nous avons mis en place un certificat SSL/TLS Let's Encrypt qui nous permet de chiffrer les communications entre le client et le serveur. Cela permet d'empêcher l'interception ou la modification des données par n'importe qui. De plus, nous utilisons le protocole HTTPS afin de protéger les échanges de données entre le navigateur web et le serveur web. 
 
 
 ### 7. Filtrage des entrées
 
 
-Pour se protéger des attaques d'injection SQL la principale contre mesure est de filtrer les entrées. Cela permet d'éviter que du code SQL malveillant soit injecté dans une URL,...
+Pour se protéger des attaques d'injection SQL, la principale contre mesure est de filtrer les entrées. Cela permet d'éviter que du code SQL malveillant soit injecté dans une URL,...
 
 Il est également possible de limiter les droits d'accès aux utilisateurs pour interagir avec la base de données.
 
 
 
-### 8. Monitoring web et Monitoring mail
+### 8. Monitoring web et monitoring mail
 
 
-Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web et mail il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça comme par exemple Prometheus.
+Afin de pouvoir être informé des pannes et de toutes les anomalies qui se trouvent sur le service web et mail, il est intéressant de mettre en place un système de monitoring. Il existe plusieurs outils qui nous permettent de faire ça, comme par exemple Prometheus.
 
 
 ### 9. TLS
 
-L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement de sécuriser les échanges d'e-mails. Les données sont chiffées pendant le transport et donc même si quelqu'un intercepte mon message, il lui sera impossible de le lire ou de le modifier.
+L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement de sécuriser les échanges d'e-mails. Les données sont chiffrées pendant le transport et donc même si quelqu'un intercepte mon message, il lui sera impossible de le lire ou de le modifier.
 
 
 ### 10. SPF, DKIM et DMARC
@@ -250,11 +250,8 @@ L'implémentation du TLS (Transport Layer Security) permet grâce au chiffrement
 
 * DKIM (DomainKeys Identified Mail) fait en sorte que chaque e-mail envoyé est signé avec une signature sécurisée. Le serveur qui reçoit l'e-mail peut vérifier cette signature pour s'assurer que le message n'a pas été modifié et qu'il vient bien de notre domaine.
 
-* DMARC (Domain-based Message Authentication, Reporting & Conformance) permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams ou les accepter ou les rejeter.
+* DMARC (Domain-based Message Authentication, Reporting & Conformance) permet de combiner SPF et DKIM pour plus de sécurité. Permet de dire aux autres serveurs comment gérer les e-mails suspects, par exemple les mettre dans les spams, les accepter ou les rejeter.
 
-## 7. Gestion des risques résiduels
-
-Malgré les contre-mesures mises en place, certains risques persistent. Nous détaillons ici les procédures de détection, réaction et récupération face à ces risques résiduels.
 
 ## 7. Gestion des risques résiduels
 
@@ -264,37 +261,37 @@ Malgré les contre-mesures mises en place, certains risques persistent. Nous dé
 
 #### 7.1.1 Surveillance des infrastructures
 
-Pour l'ensemble de nos VPS et du service DNS nous avons penser à mettre en place d'un outil de monitoring/supervision (comme LogicMonitor) pour objectif de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau). Et de mettre en place un suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron) pour objectif d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
+Pour l'ensemble de nos VPS et du service DNS, nous avons pensé à mettre en place un outil de monitoring/supervision (comme LogicMonitor) ayant pour objectif de garantir la disponibilité des services et de détecter les dysfonctionnements matériels (utilisation CPU, RAM, disque, trafic réseau). Et de mettre en place un suivi des logs (via OVHcloud qui fournit des logs Web, erreur, CGI, out, et Cron) pour objectif d'assurer la traçabilité des actions et de déterminer les causes de problèmes éventuels.
 
 #### 7.1.2 Détection d'intrusion
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via à la signature électronique.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à effectuer une analyse comportementale pour détecter les activités suspectes (utilisation des logs) et la vérification d'intégrité des fichiers critiques via la signature électronique.
  
 ### 7.2 Procédures de réaction
 
 #### 7.2.1 Plan d'intervention en cas d'incident (IRP)
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des procédures documentées détaillant les étapes à suivre et mettre en place des formations et des sensibilisations obligatoires tous les 6 mois.
-Pour les procédure nous trouverons une liste des personnes à contacter selon la gravité et l'incident du problème, mais aussi les démarches à suivres selon les incident.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à effectuer des procédures documentées détaillant les étapes à suivre et mettre en place des formations et des sensibilisations obligatoires tous les 6 mois.
+Pour les procédures, nous trouverons une liste des personnes à contacter selon la gravité et l'incident du problème, mais aussi les démarches à suivre selon les incidents.
 
 #### 7.2.2 Analyse et remédiation
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à effectuer des analyses pour déterminer la cause et l'étendue de l'incident. et de rédiger des documentations détaillées sur les incidents passés pour amélioration future.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à effectuer des analyses pour déterminer la cause et l'étendue de l'incident. Et de rédiger des documentations détaillées sur les incidents passés pour amélioration future.
 
 ### 7.3 Procédures de récupération
 
 #### 7.3.1 Restauration des données
 
-Pour les VPS ; premièrement le RPO (Recovery Point Objective) nous pensions avoir besoin 12 heures maximum. Car notre projet n'est pas aussi grand qu'un projet d'entreprise et que nous sommes étudiants donc nous ne sommes pas toujours disponible. Deuxièmement des procédures documentées de restauration des sauvegardes de la base de données. Enfin une vérification de l'intégrité des données restaurées.
+Pour les VPS ; premièrement, le RPO (Recovery Point Objective), nous pensions avoir besoin de 12 heures maximum. Car notre projet n'est pas aussi grand qu'un projet d'entreprise et que nous sommes étudiants, donc nous ne sommes pas toujours disponibles. Deuxièmement, des procédures documentées de restauration des sauvegardes de la base de données. Enfin une vérification de l'intégrité des données restaurées.
 
 #### 7.3.2 Réactivation des services
 
-Pour les services (DNS, Web, Mail) ; premièrement pour RTO (Recovery Time Objective) nous pensions pour les Service suivants : DNS (facilité par le DNS secondaire déjà en place), Web et Mail seront reactivé en 2 heures maximum. Deuxièmement des procédures de redémarrage progressif des services et enfin une validation des fonctionnalités avant remise en production.
+Pour les services (DNS, Web, Mail) ; premièrement pour RTO (Recovery Time Objective), nous pensions pour les services suivants : DNS (facilité par le DNS secondaire déjà en place), Web et Mail seront réactivés en 2 heures maximum. Deuxièmement, des procédures de redémarrage progressif des services et enfin une validation des fonctionnalités avant remise en production.
 
 
 #### 7.3.3 Communication de crise
 
-Nous avons pensé à mettre en palce un plan de communication interne et externe dans le but d'avoir un plan d'action pour eviter la panique qui sera accompagné par des procédures documentées décrivant les étapes à suivre en cas d'incident.
+Nous avons pensé à mettre en place un plan de communication interne et externe dans le but d'avoir un plan d'action pour éviter la panique qui sera accompagné par des procédures documentées décrivant les étapes à suivre en cas d'incident.
 
 ## 8. Amélioration continue
 
@@ -302,26 +299,26 @@ Pour maintenir un niveau de sécurité adéquat dans le temps, un processus d'am
 
 ### 8.1 Veille technologique
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place un suivi des vulnérabilités et correctifs pour tous les logiciels utilisés, puis surveillance des nouvelles menaces émergentes et de la documentation sur les anciennes et nouvelles technologies afin de maintenir nos systèmes à jour.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à mettre en place un suivi des vulnérabilités et correctifs pour tous les logiciels utilisés, puis surveillance des nouvelles menaces émergentes et de la documentation sur les anciennes et nouvelles technologies afin de maintenir nos systèmes à jour.
 
 ### 8.2 Tests et audits réguliers
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place des audits de configuration semestriels, des tests de restauration automatisés des sauvegardes (trimestriels) et des exercices de simulation d'incident. Afin d'avoir une évolution des systemes de sécurités et d'être préparer en cas de panne.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à mettre en place des audits de configuration semestriels, des tests de restauration automatisés des sauvegardes (trimestriels) et des exercices de simulation d'incident. Afin d'avoir une évolution des systèmes de sécurité et d'être préparé en cas de panne.
 
 ### 8.3 Révision de la politique de sécurité
 
-Pour l'ensemble de nos VPS et services (DNS, Web, Mail) nous avons pensé à mettre en place des rendez-vous pour les exigences de sécurité tous les 6 mois, la réévaluation des risques à chaque changement majeur d'infrastructure et d'adaptation des contre-mesures en fonction de l'évolution des menaces.
+Pour l'ensemble de nos VPS et services (DNS, Web, Mail), nous avons pensé à mettre en place des rendez-vous pour les exigences de sécurité tous les 6 mois, la réévaluation des risques à chaque changement majeur d'infrastructure et d'adaptation des contre-mesures en fonction de l'évolution des menaces.
 
 ### 8.4 Documentation et formation
 
-Pour l'ensemble de nos VPS et services  nous avons pensé à mettre en place une mise à jour régulière des procédures, ainsi que des formations continues pour des administrateurs systèmes et une sensibilisation des utilisateurs aux bonnes pratiques de sécurité.
+Pour l'ensemble de nos VPS et services, nous avons pensé à mettre en place une mise à jour régulière des procédures, ainsi que des formations continues pour des administrateurs systèmes et une sensibilisation des utilisateurs aux bonnes pratiques de sécurité.
 
 ## 9. Conclusion
 
 Cette analyse a permis d'identifier les principales vulnérabilités et menaces pesant sur l'infrastructure WoodyToys, avec ses trois VPS hébergeant les services DNS, Web et Mail en cluster Docker Swarm. Nous avons mis en place plusieurs contre-mesures essentielles selon des priorités de risque, notamment la sécurisation SSH, les pare-feu UFW, Fail2Ban, un DNS secondaire et le chiffrement TLS.
 
-Pour palier aux risques résiduels mise en place de procédures de détection, réaction et récupération face aux risques résiduels, avec des objectifs définis de RPO/RTO.
-Pour les axes d'amélioration en continue en faisant de la veille technologique et audits réguliers.
+Pour pallier les risques résiduels, mise en place de procédures de détection, réaction et récupération face aux risques résiduels, avec des objectifs définis de RPO/RTO.
+Pour les axes d'amélioration en continu en faisant de la veille technologique et des audits réguliers.
 
 La sécurité étant un processus dynamique, notre approche proactive permettra d'adapter nos défenses à l'évolution des menaces pour garantir la résilience de l'infrastructure WoodyToys.
 
