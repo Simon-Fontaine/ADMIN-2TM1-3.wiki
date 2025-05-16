@@ -31,7 +31,7 @@ L'infrastructure de WoodyToys est organisée autour de plusieurs serveurs VPS, c
 
 #### Un DNS secondaire sur un serveur séparé
 
-Nous avons choisi d'installer notre second serveur DNS sur un VPS différent. Ce choix assure la continuité du service de résolution de noms : si le serveur DNS principal rencontre un problème, le serveur secondaire prend le relais, permettant aux utilisateurs d'accéder quand même à nos services. Cette redondance s'appuie sur les bonnes pratiques mondiales et nous protège aussi contre des attaques ciblées qui n'affecteraient qu'un seul serveur DNS.
+Nous avons choisi d'installer notre second serveur DNS sur un VPS différent. Ce choix assure la continuité du service de résolution de noms : si le serveur DNS principal rencontre un problème, le serveur secondaire prend le relais, permettant aux utilisateurs d'accéder quand même à nos services. Cette redondance s'appuie sur les bonnes pratiques courantes et nous protège aussi contre des attaques ciblées qui n'affecteraient qu'un seul serveur DNS.
 
 #### Isolation de la base de données
 
